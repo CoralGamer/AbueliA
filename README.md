@@ -48,7 +48,9 @@ El proyecto ofrece **tres rutas complementarias** según el nivel digital del gr
 
 ### Opción 1 — Sesión Express (85 minutos)
 - [PLAN_SESION.md](PLAN_SESION.md) — Guía minuto a minuto del facilitador para los 5 bloques (con notas para sesión individual 1 a 1 y taller grupal).
-- [PLAN_IMPLEMENTACION.md](PLAN_IMPLEMENTACION.md) — Plan de implementación del Equipo DNS: investigación remota en la app, creación de modelos visuales/texto y agente guía con Google ADK.
+- [PLAN_IMPLEMENTACION.md](PLAN_IMPLEMENTACION.md) — Plan maestro de implementación (listo para agentes): IA en dos capas, interfaz tipo Blockly adaptativa, Avatar interactivo, segmentación por edad y Google ADK.
+- [docs/TEST_ESCOLARIDAD_Y_SEGMENTACION.md](docs/TEST_ESCOLARIDAD_Y_SEGMENTACION.md) — Test empático para medir el grado de escolaridad, segmentación entre cohortes (60–80 vs. 80–100 años) y matriz de adaptación automática.
+- [docs/ARQUITECTURA_BLOCKLY_Y_AVATAR.md](docs/ARQUITECTURA_BLOCKLY_Y_AVATAR.md) — Especificación de los bloques visuales accesibles ("Bloques AbueliA"), modos de interacción y máquina de estados del Avatar.
 - [docs/AJUSTES_PEDAGOGICOS.md](docs/AJUSTES_PEDAGOGICOS.md) — Checklist de ergonomía, glosario sin tecnicismos y guía de seguridad práctica.
 - [docs/PLAN_INVESTIGACION_REMOTA.md](docs/PLAN_INVESTIGACION_REMOTA.md) — Plan de investigación de usuarios 100% remota integrada en la app (Equipo DNS).
 - [plantillas/TARJETAS_ASISTENTES.md](plantillas/TARJETAS_ASISTENTES.md) — Guiones de dictado guiado (*Recetario de la Abuela*, *Consejero de Jardinería*, plantilla libre) y mensaje de cierre para WhatsApp.
