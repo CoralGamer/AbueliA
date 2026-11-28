@@ -1,6 +1,6 @@
-# AbueliA
+# AbueliA — Equipo DNS
 
-> **De consumidores pasivos a creadores de IA:** una metodología práctica para que adultos mayores entrenen a su propio aprendiz digital usando su experiencia de vida, la voz y herramientas visuales sin código.
+> **Proyecto del Equipo DNS** | **De consumidores pasivos a creadores de IA:** una metodología práctica, plataforma web accesible y agente con Google ADK para que adultos mayores entrenen sus propios modelos de IA (visuales y de texto) usando su experiencia de vida, la voz y herramientas sin código.
 
 ---
 
@@ -35,5 +35,8 @@ Cuando ven resultados tangibles en menos de una hora y comparten su creación co
 ## Contenido del repositorio
 
 - [PLAN_SESION.md](PLAN_SESION.md) — Guía minuto a minuto del facilitador para los 5 bloques (con notas para sesión individual 1 a 1 y taller grupal).
+- [PLAN_IMPLEMENTACION.md](PLAN_IMPLEMENTACION.md) — Plan de implementación del Equipo DNS: investigación remota en la app, creación de modelos visuales/texto y agente guía con Google ADK.
 - [docs/AJUSTES_PEDAGOGICOS.md](docs/AJUSTES_PEDAGOGICOS.md) — Checklist de ergonomía, glosario sin tecnicismos y guía de seguridad práctica.
+- [docs/PLAN_INVESTIGACION_REMOTA.md](docs/PLAN_INVESTIGACION_REMOTA.md) — Plan de investigación de usuarios 100% remota integrada en la app (Equipo DNS).
 - [plantillas/TARJETAS_ASISTENTES.md](plantillas/TARJETAS_ASISTENTES.md) — Guiones de dictado guiado (*Recetario de la Abuela*, *Consejero de Jardinería*, plantilla libre) y mensaje de cierre para WhatsApp.
+- [plantillas/SINTESIS_INVESTIGACION.md](plantillas/SINTESIS_INVESTIGACION.md) — Plantilla para sintetizar los resultados exportados (JSON/CSV) de la app.
