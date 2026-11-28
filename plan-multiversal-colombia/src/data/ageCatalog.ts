@@ -4,7 +4,7 @@ export const AGE_CATALOG: AgeProfile[] = [
   {
     id: 'sabios',
     name: 'Sabios Digitales',
-    ageRange: '60 – 74 años',
+    ageRange: '60 – 79 años',
     badge: 'Foco Principal',
     tagline: 'Letra grande, explicaciones tranquilas y práctica sin miedo para la vida diaria.',
     pedagogyNote:
@@ -21,7 +21,7 @@ export const AGE_CATALOG: AgeProfile[] = [
   {
     id: 'mayor-asistido',
     name: 'Mayor Asistido',
-    ageRange: '75+ años',
+    ageRange: '80+ años',
     badge: 'Máxima Claridad',
     tagline: 'Botones extra grandes, alto contraste, voz pausada y guía paso a paso.',
     pedagogyNote:

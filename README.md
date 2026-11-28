@@ -20,7 +20,7 @@ El proyecto ofrece **tres rutas complementarias** según el nivel digital del gr
 | :--- | :---: | :--- | :--- |
 | **Opción 1: Sesión Express** | 85 minutos | Principiantes totales o sesión 1 a 1 en familia | Voz, modelo visual (Teachable Machine) y primer asistente |
 | **Opción 2: Programa Intensivo LATAM** | 4 semanas (8 sesiones) | Adultos mayores que ya usan computadora e internet (micro-grupo virtual de 5–10 personas) | Construcción de modelos de **IA Generativa** (*ChatGPT Free*, *Claude Free*, *NotebookLM*) para **vida cotidiana, salud/bienestar y trámites** |
-| **Opción 3: Plan Multiversal Colombia (Catálogo de Edades + PWA)** *(Miguel Peralta)* | Autoguiado *Offline-First* + Comunitario | Centrado en **personas mayores (60+ y 75+)** e integrado con toda la familia (`8–12`, `13–24`, `25–59`) en Colombia | **5 Universos cotidianos**, simuladores interactivos sin miedo, escudo anti-estafas local y comparativa internacional (**China, Chile, México y EE.UU.**) |
+| **Opción 3: Plan Multiversal Colombia (Catálogo de Edades + PWA)** *(Miguel Peralta)* | Autoguiado *Offline-First* + Comunitario | Centrado en **personas mayores (60+ y 80+)** e integrado con toda la familia (`8–12`, `13–24`, `25–59`) en Colombia | **5 Universos cotidianos**, simuladores interactivos sin miedo, escudo anti-estafas local y comparativa internacional (**China, Chile, México y EE.UU.**) |
 
 ---
 

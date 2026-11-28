@@ -1,6 +1,6 @@
 # AbueliA — Plan Multiversal Colombia (Catálogo de Edades + PWA Interactiva)
 
-Esta carpeta es la **sección de Miguel Ángel Peralta Cano** dentro del repositorio AbueliA. Es independiente de los planes del Equipo DNS y del Grupo 1A, que están en la raíz y en `docs/`. Propone un **Plan Multiversal para Colombia**, centrado en las **personas mayores (60–74 y 75+)** y con un **Catálogo de Edades** (`8–12`, `13–24`, `25–59`, `60–74`, `75+`).
+Esta carpeta es la **sección de Miguel Ángel Peralta Cano** dentro del repositorio AbueliA. Es independiente de los planes del Equipo DNS y del Grupo 1A, que están en la raíz y en `docs/`. Propone un **Plan Multiversal para Colombia**, centrado en las **personas mayores (60–79 y 80+)** y con un **Catálogo de Edades** (`8–12`, `13–24`, `25–59`, `60–79`, `80+`).
 
 ## Documentos para Evaluación
 

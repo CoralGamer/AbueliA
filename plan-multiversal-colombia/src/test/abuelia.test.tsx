@@ -23,13 +23,13 @@ describe('AbueliA — Catálogo de edades y simuladores interactivos', () => {
     }
   });
 
-  it('adapta la interfaz al cambiar al perfil Mayor Asistido (75+)', () => {
+  it('adapta la interfaz al cambiar al perfil Mayor Asistido (80+)', () => {
     render(<App />);
     fireEvent.click(screen.getAllByRole('button', { name: /Cambiar edad/i })[0]);
     fireEvent.click(screen.getByRole('button', { name: /Mayor Asistido/i }));
     fireEvent.click(screen.getByRole('button', { name: /Entrar a los Universos/i }));
 
-    expect(screen.getByText(/Perfil: Mayor Asistido \(75\+ años\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Perfil: Mayor Asistido \(80\+ años\)/i)).toBeInTheDocument();
     expect(document.documentElement.getAttribute('data-contrast')).toBe('high');
   });
 

@@ -22,7 +22,25 @@ Principio común: **invertir los roles**. La persona mayor es la experta que ens
 
 ---
 
-## 2. Ruta propuesta (de menor a mayor autonomía)
+## 2. Decisiones tomadas
+
+| # | Decisión | Qué implica |
+| :-: | :--- | :--- |
+| 1 | **Segmentación de mayores: 60–80.** Se adopta la banda del Equipo DNS. En la PWA los perfiles quedan en `60–79` (Sabios Digitales) y `80+` (Mayor Asistido). | Se actualizó el catálogo, las pruebas y los documentos de esta carpeta. El respaldo demográfico (México y Chile) está en la [comparativa](./COMPARATIVA_INTERNACIONAL.md), todavía con cifras parciales. |
+| 2 | **Producto propio e independiente.** La PWA se mantiene como producto de esta sección y **no se fusiona** con la `app/` del Equipo DNS. | Se integra con el resto por **enlaces, vocabulario común y un formato de datos compartido**, no por código compartido. |
+| 3 | **Identidad de código propia.** Como hay varios participantes, la PWA no depende del código DNS y usa nombres propios. | Paquete `abuelia-colombia-pwa` y clave de almacenamiento local `abuelia_colombia_pwa_v1`, para no chocar si se alojan en el mismo dominio. |
+| 4 | **Comparativa contrastada con fuentes.** | Se reescribió con un estado de verificación por dato. Solo una cifra está verificada en fuente primaria; el resto sigue parcial. |
+
+### Por qué recomiendo mantener la PWA separada (decisión 2)
+
+- Evita que el trabajo de una persona dependa de que otra termine su parte.
+- Cada sección se puede evaluar por sí sola.
+- La integración real ocurre donde sí hay valor: el **test de escolaridad** del plan DNS puede decidir el perfil inicial, y el **mismo vocabulario** ("dar buenas instrucciones", Regla de la Cafetería) se usa en todo.
+- **Riesgo:** dos productos pueden parecer duplicados. Se mitiga dejando claro en el `README.md` raíz que cada uno cubre un problema distinto.
+
+---
+
+## 3. Ruta propuesta (de menor a mayor autonomía)
 
 ```mermaid
 flowchart LR
@@ -35,15 +53,15 @@ flowchart LR
 
 | Perfil de entrada | Ruta recomendada |
 | :--- | :--- |
-| Mayor sin experiencia (`75+`) | PWA con acompañante → Sesión Express 1 a 1. |
-| Mayor con uso básico de celular (`60–74`) | PWA → Sesión Express → crear su asistente con las tarjetas. |
+| Mayor sin experiencia (`80+`) | PWA con acompañante → Sesión Express 1 a 1. |
+| Mayor con uso básico de celular (`60–79`) | PWA → Sesión Express → crear su asistente con las tarjetas. |
 | Mayor que ya usa computador e internet | PWA (Universo 1) → Programa de 4 semanas. |
 | Grupo presencial con interés en salud | Taller del Grupo 1A, apoyado en el Universo 2 de la PWA. |
 | Hijos, nietos y jóvenes | PWA en modo acompañante, con servicio social o voluntariado. |
 
 ---
 
-## 3. Puntos de encaje entre secciones
+## 4. Puntos de encaje entre secciones
 
 | Elemento existente | Integración propuesta |
 | :--- | :--- |
@@ -57,20 +75,20 @@ flowchart LR
 
 ---
 
-## 4. Fases
+## 5. Fases
 
 | Fase | Objetivo | Estado |
 | :--- | :--- | :--- |
 | **0. Base** | Metodología y guías presenciales. | Hecho |
 | **1. Programas y planes de equipo** | Programa 4 semanas, plan DNS, Grupo 1A. | Hecho en documentos |
-| **2. PWA Colombia** | Prototipo por edades, offline y anti-estafas (3 pruebas aprobadas, build con service worker). | Hecho |
+| **2. PWA Colombia** | Prototipo por edades, offline y anti-estafas. | Hecho |
 | **3. Integración** | Un solo vocabulario, una sola ruta y enlaces cruzados. | Este documento |
 | **4. Piloto** | Validar con 5–10 sesiones. | Pendiente |
 | **5. Ajuste y escala** | Corregir según datos y ampliar territorio. | Pendiente |
 
 ---
 
-## 5. Métricas (reutilizando las del equipo)
+## 6. Métricas (reutilizando las del equipo)
 
 - **Finalización del piloto:** ≥ 85 % presenta su modelo funcionando (Programa 4 semanas).
 - **Impacto percibido:** +1.5 puntos entre la semana 1 y la 4.
@@ -82,22 +100,11 @@ flowchart LR
 
 ---
 
-## 6. Vacíos y decisiones pendientes
+## 7. Pendientes
 
-1. **Segmentación distinta.** La PWA usa 5 perfiles (`8–12`, `13–24`, `25–59`, `60–74`, `75+`). El plan DNS segmenta a los mayores en `60–80` y `80–100` y añade escolaridad. Hay que acordar una sola.
-2. **Una o dos aplicaciones.** Está por decidir si la PWA y la interfaz Blockly + Avatar del plan DNS serán un solo producto.
-3. **Código de DNS por verificar.** El plan DNS describe `app/` y `adk-agent/` como estructura objetivo; no he comprobado que ya existan en el repositorio.
-4. **Comparativa internacional.** Salió de búsquedas web resumidas; hay que contrastarla con fuentes oficiales antes de presentarla.
-5. **Contenido sin validar con usuarios.** Los textos por edad y los casos de estafa son propuestas; falta probarlos con personas mayores colombianas.
-6. **Privacidad.** Si se añade telemetría, definir consentimiento y anonimización.
-
----
-
-## 7. Próximos pasos
-
-1. Acordar con el equipo los puntos 1 y 2 de la sección 6.
-2. Llevar a la PWA los casos de Salud y Trámites del programa LATAM.
-3. Enlazar desde la PWA las tarjetas de asistentes.
-4. Añadir telemetría mínima y exportación.
-5. Verificar las fuentes de la comparativa.
+1. **Confirmar las fuentes de la comparativa** con los documentos originales (lista en la [sección 0 de la comparativa](./COMPARATIVA_INTERNACIONAL.md)).
+2. **Acordar con el Equipo DNS** el formato de datos compartido y si el test de escolaridad se reutiliza en la PWA.
+3. **Validar con personas mayores colombianas** los textos por edad y los casos de estafa, que hoy son propuestas.
+4. **Definir privacidad y consentimiento** antes de añadir telemetría.
+5. Llevar a la PWA los casos de Salud y Trámites del programa LATAM y enlazar las tarjetas de asistentes.
 6. Ejecutar el piloto de 5–10 sesiones.

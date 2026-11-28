@@ -27,7 +27,7 @@ interface LearningContextValue {
   toggleCompanionMode: () => void;
 }
 
-const STORAGE_KEY = 'abuelia_state_v1';
+const STORAGE_KEY = 'abuelia_colombia_pwa_v1';
 
 const DEFAULT_STATE: PersistedState = {
   ageProfileId: DEFAULT_AGE_PROFILE_ID,
