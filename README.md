@@ -12,7 +12,18 @@ Cuando ven resultados tangibles en menos de una hora y comparten su creación co
 
 ---
 
-## Progresión de la sesión (85 minutos)
+## Modalidades disponibles en este repositorio
+
+El proyecto ofrece **dos rutas de enseñanza** según el nivel digital del grupo y el tiempo disponible:
+
+| Ruta | Duración | Perfil recomendado | Enfoque |
+| :--- | :---: | :--- | :--- |
+| **Opción 1: Sesión Express** | 85 minutos | Principiantes totales o sesión 1 a 1 en familia | Voz, modelo visual (Teachable Machine) y primer asistente |
+| **Opción 2: Programa Intensivo LATAM** | 4 semanas (8 sesiones) | Adultos mayores que ya usan computadora e internet (micro-grupo virtual de 5–10 personas) | Construcción de modelos de **IA Generativa** (*ChatGPT Free*, *Claude Free*, *NotebookLM*) para **vida cotidiana, salud/bienestar y trámites** |
+
+---
+
+## Progresión de la Sesión Express (85 minutos)
 
 | # | Bloque | Duración | Herramienta sugerida | Resultado tangible |
 | :-: | :--- | :---: | :--- | :--- |
@@ -34,9 +45,18 @@ Cuando ven resultados tangibles en menos de una hora y comparten su creación co
 
 ## Contenido del repositorio
 
+### Opción 1 — Sesión Express (85 minutos)
 - [PLAN_SESION.md](PLAN_SESION.md) — Guía minuto a minuto del facilitador para los 5 bloques (con notas para sesión individual 1 a 1 y taller grupal).
 - [PLAN_IMPLEMENTACION.md](PLAN_IMPLEMENTACION.md) — Plan de implementación del Equipo DNS: investigación remota en la app, creación de modelos visuales/texto y agente guía con Google ADK.
 - [docs/AJUSTES_PEDAGOGICOS.md](docs/AJUSTES_PEDAGOGICOS.md) — Checklist de ergonomía, glosario sin tecnicismos y guía de seguridad práctica.
 - [docs/PLAN_INVESTIGACION_REMOTA.md](docs/PLAN_INVESTIGACION_REMOTA.md) — Plan de investigación de usuarios 100% remota integrada en la app (Equipo DNS).
 - [plantillas/TARJETAS_ASISTENTES.md](plantillas/TARJETAS_ASISTENTES.md) — Guiones de dictado guiado (*Recetario de la Abuela*, *Consejero de Jardinería*, plantilla libre) y mensaje de cierre para WhatsApp.
 - [plantillas/SINTESIS_INVESTIGACION.md](plantillas/SINTESIS_INVESTIGACION.md) — Plantilla para sintetizar los resultados exportados (JSON/CSV) de la app.
+
+### Opción 2 — Programa de 4 Semanas: Modelos de IA Generativa (LATAM)
+- [programa-4-semanas/README.md](programa-4-semanas/README.md) — Visión general del programa de 4 semanas, perfil, reglas de privacidad y mapa curricular.
+- [programa-4-semanas/GUIA_FACILITADOR.md](programa-4-semanas/GUIA_FACILITADOR.md) — Metodología para micro-grupo virtual (5–10 personas), pausas activas y solución de imprevistos.
+- [programa-4-semanas/PROGRAMA_8_SESIONES.md](programa-4-semanas/PROGRAMA_8_SESIONES.md) — Guion minuto a minuto de las 8 sesiones de 90 minutos.
+- [programa-4-semanas/CUADERNILLO_PARTICIPANTE.md](programa-4-semanas/CUADERNILLO_PARTICIPANTE.md) — Manual práctico con glosario, guías paso a paso y plantillas copiables.
+- [programa-4-semanas/CASOS_DE_USO_LATAM.md](programa-4-semanas/CASOS_DE_USO_LATAM.md) — Textos de prueba anonimizados de trámites, bienestar y avisos comunitarios en Latinoamérica.
+- [programa-4-semanas/EVALUACION_Y_PILOTO.md](programa-4-semanas/EVALUACION_Y_PILOTO.md) — Rúbrica formativa para la Feria de Modelos Plata, Ficha del Modelo y encuestas.
