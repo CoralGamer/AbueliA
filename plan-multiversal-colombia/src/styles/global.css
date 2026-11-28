@@ -1,0 +1,331 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Barra de accesibilidad siempre visible */
+.a11y-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-surface);
+  border-bottom: var(--border-width) solid var(--border-color);
+  padding: 0.65rem 1rem;
+}
+
+.a11y-bar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.brand-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--accent-primary);
+  min-height: var(--tap-min);
+}
+
+.a11y-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Botones Senior-First */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--tap-min);
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-btn);
+  border: var(--border-width) solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--bg-muted);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-primary-hover);
+}
+
+.btn-warm {
+  background: var(--bg-warm-soft);
+  border-color: var(--accent-warm);
+  color: var(--text-primary);
+}
+
+.btn-safe {
+  background: var(--bg-safe-soft);
+  border-color: var(--accent-safe);
+  color: var(--accent-safe);
+}
+
+.btn-danger {
+  background: var(--bg-danger-soft);
+  border-color: var(--accent-danger);
+  color: var(--accent-danger);
+}
+
+.btn-active {
+  background: var(--bg-accent-soft);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Tarjetas */
+.card {
+  background: var(--bg-surface);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.card-accent {
+  background: var(--bg-accent-soft);
+  border-color: var(--accent-primary);
+}
+
+.card-warm {
+  background: var(--bg-warm-soft);
+  border-color: var(--accent-warm);
+}
+
+.card-safe {
+  background: var(--bg-safe-soft);
+  border-color: var(--accent-safe);
+}
+
+.card-danger {
+  background: var(--bg-danger-soft);
+  border-color: var(--accent-danger);
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.row-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-color);
+}
+
+.badge-primary {
+  background: var(--bg-accent-soft);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.badge-safe {
+  background: var(--bg-safe-soft);
+  color: var(--accent-safe);
+  border-color: var(--accent-safe);
+}
+
+.badge-warm {
+  background: var(--bg-warm-soft);
+  color: var(--accent-warm);
+  border-color: var(--accent-warm);
+}
+
+.hero-box {
+  background: var(--bg-surface);
+  border: var(--border-width) solid var(--accent-primary);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.hero-box h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.65rem;
+  line-height: 1.25;
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+.progress-track {
+  width: 100%;
+  height: 14px;
+  background: var(--bg-muted);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent-safe);
+  transition: width 0.25s ease;
+}
+
+.whatsapp-bubble {
+  background: #E7FFDB;
+  color: #111827;
+  border: 2px solid #86EFAC;
+  border-radius: 14px;
+  padding: 1rem;
+  font-size: 1rem;
+}
+
+[data-contrast='high'] .whatsapp-bubble {
+  background: #FFFFFF;
+  color: #000000;
+  border: 3px solid #000000;
+}
+
+.footer-offline {
+  margin-top: auto;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  border-top: var(--border-width) solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0.75rem;
+  }
+
+  .card,
+  .hero-box {
+    padding: 1rem;
+  }
+
+  .a11y-actions {
+    width: 100%;
+  }
+
+  .a11y-actions .btn {
+    flex: 1 1 auto;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.65rem;
+  }
+}

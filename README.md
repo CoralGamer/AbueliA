@@ -14,12 +14,13 @@ Cuando ven resultados tangibles en menos de una hora y comparten su creación co
 
 ## Modalidades disponibles en este repositorio
 
-El proyecto ofrece **dos rutas de enseñanza** según el nivel digital del grupo y el tiempo disponible:
+El proyecto ofrece **tres rutas complementarias** según el nivel digital del grupo, el territorio y el alcance deseado:
 
-| Ruta | Duración | Perfil recomendado | Enfoque |
+| Ruta | Duración / Formato | Perfil recomendado | Enfoque |
 | :--- | :---: | :--- | :--- |
 | **Opción 1: Sesión Express** | 85 minutos | Principiantes totales o sesión 1 a 1 en familia | Voz, modelo visual (Teachable Machine) y primer asistente |
 | **Opción 2: Programa Intensivo LATAM** | 4 semanas (8 sesiones) | Adultos mayores que ya usan computadora e internet (micro-grupo virtual de 5–10 personas) | Construcción de modelos de **IA Generativa** (*ChatGPT Free*, *Claude Free*, *NotebookLM*) para **vida cotidiana, salud/bienestar y trámites** |
+| **Opción 3: Plan Multiversal Colombia (Catálogo de Edades + PWA)** | Autoguiado *Offline-First* + Comunitario | Centrado en **personas mayores (60+ y 75+)** e integrado con toda la familia (`8–12`, `13–24`, `25–59`) en Colombia | **5 Universos cotidianos**, simuladores interactivos sin miedo, escudo anti-estafas local y comparativa internacional (**China, Chile, México y EE.UU.**) |
 
 ---
 
@@ -60,3 +61,8 @@ El proyecto ofrece **dos rutas de enseñanza** según el nivel digital del grupo
 - [programa-4-semanas/CUADERNILLO_PARTICIPANTE.md](programa-4-semanas/CUADERNILLO_PARTICIPANTE.md) — Manual práctico con glosario, guías paso a paso y plantillas copiables.
 - [programa-4-semanas/CASOS_DE_USO_LATAM.md](programa-4-semanas/CASOS_DE_USO_LATAM.md) — Textos de prueba anonimizados de trámites, bienestar y avisos comunitarios en Latinoamérica.
 - [programa-4-semanas/EVALUACION_Y_PILOTO.md](programa-4-semanas/EVALUACION_Y_PILOTO.md) — Rúbrica formativa para la Feria de Modelos Plata, Ficha del Modelo y encuestas.
+
+### Opción 3 — Plan Multiversal Colombia por Catálogo de Edades + PWA Interactiva
+- [plan-multiversal-colombia/PLAN_IMPLEMENTACION_COLOMBIA.md](plan-multiversal-colombia/PLAN_IMPLEMENTACION_COLOMBIA.md) — Plan nacional centrado en personas mayores, adaptable por catálogo de 5 edades, diseñado para barreras reales de Colombia (datos prepago, Android gama baja, accesibilidad visual/voz y prevención de estafas).
+- [plan-multiversal-colombia/COMPARATIVA_INTERNACIONAL.md](plan-multiversal-colombia/COMPARATIVA_INTERNACIONAL.md) — Análisis comparativo de planes de implementación e inclusión de IA en **China, Chile, México y EE.UU.** aplicado a Colombia.
+- [plan-multiversal-colombia/](plan-multiversal-colombia/) — Prototipo funcional **PWA Offline-First** en React + TypeScript con barra de accesibilidad, narrador de voz (`es-CO`), Modo Acompañante y 3 simuladores interactivos (*Escudo Anti-Estafas*, *Constructor Visual en 3 Toques* y *Caja de Arena Segura*).
