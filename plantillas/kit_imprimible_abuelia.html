@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kit Imprimible de Aula — AbueliA</title>
+  <style>
+    :root {
+      --azul: #1d4ed8;
+      --azul-claro: #eff6ff;
+      --amarillo: #b45309;
+      --amarillo-claro: #fffbeb;
+      --verde: #15803d;
+      --verde-claro: #f0fdf4;
+      --texto: #111827;
+      --gris-borde: #374151;
+      --gris-suave: #f3f4f6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: var(--texto);
+      background: #e5e7eb;
+      font-size: 19px;
+      line-height: 1.45;
+    }
+
+    /* Barra de control en pantalla (no se imprime) */
+    .no-print {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #111827;
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 4px solid var(--azul);
+    }
+
+    .no-print-title {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .no-print-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-print {
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .btn-print:hover {
+      background: #4ade80;
+    }
+
+    .btn-nav {
+      background: #374151;
+      color: #ffffff;
+      border: 2px solid #6b7280;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 48px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Contenedor de página Carta / A4 */
+    .sheet {
+      width: 210mm;
+      min-height: 275mm;
+      margin: 18px auto;
+      background: #ffffff;
+      padding: 16mm 16mm 14mm 16mm;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sheet:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Encabezados */
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--texto);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .color-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid #111827;
+    }
+    .dot-azul { background: #2563eb; }
+    .dot-amarillo { background: #eab308; }
+    .dot-verde { background: #16a34a; }
+
+    h1 {
+      font-size: 26px;
+      margin: 6px 0 10px 0;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin: 14px 0 8px 0;
+    }
+
+    p {
+      margin: 8px 0;
+      font-size: 19px;
+    }
+
+    .box {
+      border: 2px solid var(--gris-borde);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      background: #ffffff;
+    }
+
+    .box-azul {
+      background: var(--azul-claro);
+      border-color: var(--azul);
+    }
+
+    .box-amarillo {
+      background: var(--amarillo-claro);
+      border-color: var(--amarillo);
+    }
+
+    .box-verde {
+      background: var(--verde-claro);
+      border-color: var(--verde);
+    }
+
+    .big-list {
+      margin: 8px 0;
+      padding-left: 24px;
+    }
+
+    .big-list li {
+      margin-bottom: 8px;
+      font-size: 19px;
+    }
+
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 12px 0;
+      font-size: 19px;
+    }
+
+    .field {
+      flex: 1 1 220px;
+      border-bottom: 2px solid var(--texto);
+      padding-bottom: 4px;
+      min-height: 34px;
+    }
+
+    .field-label {
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    /* Tablas grandes */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 18px;
+    }
+
+    th, td {
+      border: 2px solid var(--gris-borde);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--gris-suave);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .tall-row td {
+      height: 54px;
+    }
+
+    .checkbox-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: 18px;
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .sq {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border: 2.5px solid var(--texto);
+      border-radius: 4px;
+      vertical-align: middle;
+      background: #ffffff;
+    }
+
+    /* Escala 1-5 Encuesta */
+    .scale-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .scale-item {
+      flex: 1;
+      border: 2px solid var(--gris-borde);
+      border-radius: 8px;
+      padding: 6px 4px;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .scale-num {
+      font-size: 22px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .scale-face {
+      font-size: 22px;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .scale-txt {
+      font-size: 13px;
+      font-weight: 700;
+      display: block;
+    }
+
+    .survey-item {
+      border: 2px solid var(--gris-borde);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+    }
+
+    .survey-q {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    /* Certificado */
+    .cert-frame {
+      border: 6px double #1d4ed8;
+      border-radius: 14px;
+      padding: 22mm 16mm;
+      min-height: 242mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 22%, #ffffff 78%, #f0fdf4 100%);
+    }
+
+    .cert-badge {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+
+    .cert-title {
+      font-size: 34px;
+      font-weight: 900;
+      color: #111827;
+      margin: 8px 0;
+    }
+
+    .cert-subtitle {
+      font-size: 22px;
+      font-weight: 700;
+      color: #15803d;
+      margin: 4px 0 18px 0;
+    }
+
+    .cert-line {
+      border-bottom: 3px solid #111827;
+      width: 86%;
+      margin: 28px auto 8px auto;
+      min-height: 36px;
+    }
+
+    .cert-caption {
+      font-size: 18px;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .cert-sign {
+      flex: 1;
+      text-align: center;
+    }
+
+    .cert-sign-line {
+      border-top: 2px solid #111827;
+      padding-top: 6px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 10mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 4mm 6mm;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .sheet:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de control solo en pantalla -->
+  <div class="no-print">
+    <div class="no-print-title">Kit Imprimible AbueliA — 5 Piezas de Aula (Letra Grande)</div>
+    <div class="no-print-actions">
+      <a class="btn-nav" href="#sec-1">1. Consentimiento</a>
+      <a class="btn-nav" href="#sec-2">2. Hoja de Pruebas</a>
+      <a class="btn-nav" href="#sec-3">3. Encuesta</a>
+      <a class="btn-nav" href="#sec-4">4. Bitácora</a>
+      <a class="btn-nav" href="#sec-5">5. Certificado</a>
+      <button type="button" class="btn-print" onclick="window.print()">Imprimir Kit Completo</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN 1: CONSENTIMIENTO CLARO (1 PÁGINA, LETRA GRANDE)              -->
+  <!-- ===================================================================== -->
+  <section id="sec-1" class="sheet">
+    <div class="header-bar">
+      <div class="brand">AbueliA — Taller Comunitario de IA</div>
+      <div class="color-dots">
+        <span class="dot dot-azul"></span>
+        <span class="dot dot-amarillo"></span>
+        <span class="dot dot-verde"></span>
+      </div>
+    </div>
+
+    <h1>1. Consentimiento Claro de Participación</h1>
+    <p>Este taller es para que usted aprenda y cree su propia herramienta de Inteligencia Artificial de forma segura, gratuita y a su ritmo.</p>
+
+    <div class="box box-azul">
+      <h2>Sus derechos y reglas de tranquilidad:</h2>
+      <ul class="big-list">
+        <li><strong>Sin cuentas ni contraseñas:</strong> No le pediremos correo electrónico, claves bancarias ni datos personales secretos.</li>
+        <li><strong>No es obligatorio mostrar su rostro:</strong> Puede tomar fotos de objetos, plantas, recetas, manos o tarjetas.</li>
+        <li><strong>Sus ejemplos son suyos:</strong> Todo lo que cree o guarde le pertenece. Si desea <strong>borrar sus fotos, audios o datos</strong> al terminar o en cualquier momento, solo nos lo pide y se borran de inmediato.</li>
+        <li><strong>Regla de la Cafetería:</strong> Nunca compartiremos cédula, direcciones, teléfonos ni información médica privada en las pruebas.</li>
+        <li><strong>Participación libre:</strong> Puede descansar o retirarse cuando lo necesite, sin explicaciones.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <p><strong>¿Autoriza tomar fotos de sus manos o de su proyecto (sin mostrar su rostro, salvo que usted quiera) para recordar la Feria final?</strong></p>
+      <p style="margin-top: 12px;">
+        <span class="checkbox-inline"><span class="sq"></span> SÍ, autorizo</span>
+        <span class="checkbox-inline"><span class="sq"></span> NO, prefiero que no</span>
+      </p>
+    </div>
+
+    <div class="field-row" style="margin-top: 22px;">
+      <div class="field"><span class="field-label">Nombre y Apellido:</span></div>
+    </div>
+    <div class="field-row" style="margin-top: 22px;">
+      <div class="field"><span class="field-label">Fecha:</span></div>
+      <div class="field"><span class="field-label">Firma o marca personal:</span></div>
+    </div>
+
+    <p style="margin-top: 18px; font-size: 17px; color: #374151;">
+      * Copia para el taller. Si desea una copia impresa para llevar a casa, solicítela al equipo facilitador.
+    </p>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN 2: HOJA DE PRUEBAS — JUEGO "ENGAÑA A TU IA"                   -->
+  <!-- ===================================================================== -->
+  <section id="sec-2" class="sheet">
+    <div class="header-bar">
+      <div class="brand">AbueliA — Sesión 3: Auditoría</div>
+      <div class="color-dots">
+        <span class="dot dot-azul"></span> Ejemplos
+        <span class="dot dot-amarillo"></span> Entrenar
+      </div>
+    </div>
+
+    <h1>2. Hoja de Pruebas — Juego "Engaña a tu IA"</h1>
+    <p>Pruebe sus <strong>5 ejemplos difíciles</strong> (poca luz, otro ángulo, ruido o fondo) y anote qué pasó.</p>
+
+    <div class="field-row">
+      <div class="field"><span class="field-label">Creador/a:</span></div>
+      <div class="field"><span class="field-label">Tema de mi IA:</span></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 8%;">#</th>
+          <th style="width: 26%;">Ejemplo difícil que probé</th>
+          <th style="width: 22%;">¿Qué dijo mi IA?</th>
+          <th style="width: 14%;">Resultado</th>
+          <th style="width: 30%;">¿Qué datos faltaron?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="tall-row">
+          <td><strong>1</strong></td>
+          <td></td>
+          <td></td>
+          <td><span class="sq"></span> Bien<br><span class="sq"></span> Falló</td>
+          <td></td>
+        </tr>
+        <tr class="tall-row">
+          <td><strong>2</strong></td>
+          <td></td>
+          <td></td>
+          <td><span class="sq"></span> Bien<br><span class="sq"></span> Falló</td>
+          <td></td>
+        </tr>
+        <tr class="tall-row">
+          <td><strong>3</strong></td>
+          <td></td>
+          <td></td>
+          <td><span class="sq"></span> Bien<br><span class="sq"></span> Falló</td>
+          <td></td>
+        </tr>
+        <tr class="tall-row">
+          <td><strong>4</strong></td>
+          <td></td>
+          <td></td>
+          <td><span class="sq"></span> Bien<br><span class="sq"></span> Falló</td>
+          <td></td>
+        </tr>
+        <tr class="tall-row">
+          <td><strong>5</strong></td>
+          <td></td>
+          <td></td>
+          <td><span class="sq"></span> Bien<br><span class="sq"></span> Falló</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="box box-amarillo">
+      <p><strong>Paso siguiente — Calibración:</strong></p>
+      <p>
+        <span class="checkbox-inline"><span class="sq"></span> Subí el nivel de seguridad (umbral) al <strong>85%</strong></span>
+        <span class="checkbox-inline"><span class="sq"></span> Añadí <strong>5 ejemplos correctivos</strong> donde falló</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN 3: ENCUESTA PRE / POST TALLER (ESCALA 1-5 CARAS Y NÚMEROS)    -->
+  <!-- ===================================================================== -->
+  <section id="sec-3" class="sheet">
+    <div class="header-bar">
+      <div class="brand">AbueliA — ¿Cómo me siento?</div>
+      <div class="color-dots">
+        <span class="dot dot-azul"></span>
+        <span class="dot dot-amarillo"></span>
+        <span class="dot dot-verde"></span>
+      </div>
+    </div>
+
+    <h1>3. Encuesta Pre / Post Taller</h1>
+    <p>
+      Marque el momento:
+      <span class="checkbox-inline"><span class="sq"></span> <strong>ANTES</strong> (Sesión 1)</span>
+      <span class="checkbox-inline"><span class="sq"></span> <strong>DESPUÉS</strong> (Sesión 5)</span>
+    </p>
+
+    <div class="field-row">
+      <div class="field"><span class="field-label">Nombre (o iniciales):</span></div>
+      <div class="field"><span class="field-label">Edad / Cohorte:</span> 60–74 [ ] &nbsp; 75+ [ ]</div>
+    </div>
+
+    <p>Encierre con un círculo o marque con una <strong>X</strong> el número del <strong>1</strong> (Nada de acuerdo) al <strong>5</strong> (Muy de acuerdo):</p>
+
+    <div class="survey-item">
+      <div class="survey-q">1. "Puedo enseñar a una máquina, no solo usarla."</div>
+      <div class="scale-row">
+        <div class="scale-item"><span class="scale-face">&#128542;</span><span class="scale-num">1</span><span class="scale-txt">Nada</span></div>
+        <div class="scale-item"><span class="scale-face">&#128533;</span><span class="scale-num">2</span><span class="scale-txt">Poco</span></div>
+        <div class="scale-item"><span class="scale-face">&#128528;</span><span class="scale-num">3</span><span class="scale-txt">Regular</span></div>
+        <div class="scale-item"><span class="scale-face">&#128578;</span><span class="scale-num">4</span><span class="scale-txt">Bastante</span></div>
+        <div class="scale-item"><span class="scale-face">&#128516;</span><span class="scale-num">5</span><span class="scale-txt">Mucho</span></div>
+      </div>
+    </div>
+
+    <div class="survey-item">
+      <div class="survey-q">2. Me siento capaz de usar el mouse y probar herramientas digitales sin miedo a dañarlas.</div>
+      <div class="scale-row">
+        <div class="scale-item"><span class="scale-face">&#128542;</span><span class="scale-num">1</span><span class="scale-txt">Nada</span></div>
+        <div class="scale-item"><span class="scale-face">&#128533;</span><span class="scale-num">2</span><span class="scale-txt">Poco</span></div>
+        <div class="scale-item"><span class="scale-face">&#128528;</span><span class="scale-num">3</span><span class="scale-txt">Regular</span></div>
+        <div class="scale-item"><span class="scale-face">&#128578;</span><span class="scale-num">4</span><span class="scale-txt">Bastante</span></div>
+        <div class="scale-item"><span class="scale-face">&#128516;</span><span class="scale-num">5</span><span class="scale-txt">Mucho</span></div>
+      </div>
+    </div>
+
+    <div class="survey-item">
+      <div class="survey-q">3. Sé cómo detectar una posible estafa o mensaje falso por WhatsApp o voz clonada.</div>
+      <div class="scale-row">
+        <div class="scale-item"><span class="scale-face">&#128542;</span><span class="scale-num">1</span><span class="scale-txt">Nada</span></div>
+        <div class="scale-item"><span class="scale-face">&#128533;</span><span class="scale-num">2</span><span class="scale-txt">Poco</span></div>
+        <div class="scale-item"><span class="scale-face">&#128528;</span><span class="scale-num">3</span><span class="scale-txt">Regular</span></div>
+        <div class="scale-item"><span class="scale-face">&#128578;</span><span class="scale-num">4</span><span class="scale-txt">Bastante</span></div>
+        <div class="scale-item"><span class="scale-face">&#128516;</span><span class="scale-num">5</span><span class="scale-txt">Mucho</span></div>
+      </div>
+    </div>
+
+    <div class="survey-item">
+      <div class="survey-q">4. Creo que la Inteligencia Artificial puede ayudarme en mis actividades diarias.</div>
+      <div class="scale-row">
+        <div class="scale-item"><span class="scale-face">&#128542;</span><span class="scale-num">1</span><span class="scale-txt">Nada</span></div>
+        <div class="scale-item"><span class="scale-face">&#128533;</span><span class="scale-num">2</span><span class="scale-txt">Poco</span></div>
+        <div class="scale-item"><span class="scale-face">&#128528;</span><span class="scale-num">3</span><span class="scale-txt">Regular</span></div>
+        <div class="scale-item"><span class="scale-face">&#128578;</span><span class="scale-num">4</span><span class="scale-txt">Bastante</span></div>
+        <div class="scale-item"><span class="scale-face">&#128516;</span><span class="scale-num">5</span><span class="scale-txt">Mucho</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN 4: BITÁCORA DE FRICCIONES SEMANAL PARA FACILITADORES          -->
+  <!-- ===================================================================== -->
+  <section id="sec-4" class="sheet">
+    <div class="header-bar">
+      <div class="brand">AbueliA — Registro de Campo</div>
+      <div class="color-dots">Equipo Facilitador</div>
+    </div>
+
+    <h1>4. Bitácora de Fricciones Semanal</h1>
+    <p>Llenar durante los <strong>10 minutos posteriores</strong> a cada sesión para ajustar el piloto sin perder la política Cero Fricción.</p>
+
+    <div class="field-row">
+      <div class="field"><span class="field-label">Sesión #:</span> 1 &nbsp; 2 &nbsp; 3 &nbsp; 4 &nbsp; 5</div>
+      <div class="field"><span class="field-label">Fecha:</span></div>
+      <div class="field"><span class="field-label">Facilitador/a:</span></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 18%;">Tipo de fricción</th>
+          <th style="width: 34%;">¿Qué ocurrió exactamente?</th>
+          <th style="width: 16%;">¿Manos Atrás?</th>
+          <th style="width: 32%;">Solución / Ajuste para la próxima</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="tall-row">
+          <td>Mouse / Hardware<br>Interfaz / Color<br>Voz / Datos / Otra</td>
+          <td></td>
+          <td><span class="sq"></span> Cumplida<br><span class="sq"></span> Rota</td>
+          <td></td>
+        </tr>
+        <tr class="tall-row">
+          <td>Mouse / Hardware<br>Interfaz / Color<br>Voz / Datos / Otra</td>
+          <td></td>
+          <td><span class="sq"></span> Cumplida<br><span class="sq"></span> Rota</td>
+          <td></td>
+        </tr>
+        <tr class="tall-row">
+          <td>Mouse / Hardware<br>Interfaz / Color<br>Voz / Datos / Otra</td>
+          <td></td>
+          <td><span class="sq"></span> Cumplida<br><span class="sq"></span> Rota</td>
+          <td></td>
+        </tr>
+        <tr class="tall-row">
+          <td>Mouse / Hardware<br>Interfaz / Color<br>Voz / Datos / Otra</td>
+          <td></td>
+          <td><span class="sq"></span> Cumplida<br><span class="sq"></span> Rota</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="box box-verde">
+      <p><strong>Resumen rápido de la sesión:</strong></p>
+      <p>Asistentes hoy: _____ &nbsp;|&nbsp; Completaron sin tocarles el mouse: _____ &nbsp;|&nbsp; Usaron dataset offline USB: _____</p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN 5: CERTIFICADO "CREADOR/A DE IA — ABUELIA"                    -->
+  <!-- ===================================================================== -->
+  <section id="sec-5" class="sheet">
+    <div class="cert-frame">
+      <div>
+        <div class="cert-badge">PILOTO COMUNITARIO ABUELIA</div>
+        <div class="cert-title">CERTIFICADO DE RECONOCIMIENTO</div>
+        <div class="cert-subtitle">"Creador/a de IA — AbueliA"</div>
+        <p style="font-size: 21px; margin-top: 16px;">Se otorga con orgullo el presente certificado a:</p>
+      </div>
+
+      <div>
+        <div class="cert-line"></div>
+        <div class="cert-caption">Nombre completo del / de la participante</div>
+
+        <p style="font-size: 20px; margin: 24px 12px 6px 12px;">
+          Por haber completado las 5 sesiones del taller, entrenado con sus propios ejemplos, auditado errores y creado la solución de Inteligencia Artificial:
+        </p>
+
+        <div class="cert-line"></div>
+        <div class="cert-caption">Nombre de su proyecto de IA</div>
+      </div>
+
+      <div>
+        <div class="color-dots" style="justify-content: center; margin-bottom: 18px;">
+          <span class="dot dot-azul"></span> Ejemplos propios &nbsp;&nbsp;
+          <span class="dot dot-amarillo"></span> Entrenamiento &nbsp;&nbsp;
+          <span class="dot dot-verde"></span> IA en su bolsillo
+        </div>
+
+        <div class="cert-footer">
+          <div class="cert-sign">
+            <div class="cert-line" style="width: 90%; margin: 18px auto 6px auto;"></div>
+            <div class="cert-sign-line">Fecha y lugar</div>
+          </div>
+          <div class="cert-sign">
+            <div class="cert-line" style="width: 90%; margin: 18px auto 6px auto;"></div>
+            <div class="cert-sign-line">Facilitador/a AbueliA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

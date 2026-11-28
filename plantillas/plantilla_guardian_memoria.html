@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AbueliA — Guardián de Conocimiento Propio (Vía B)</title>
+  <style>
+    :root {
+      --base-font: 20px;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #334155;
+      --border-main: #CBD5E1;
+
+      /* Código de colores único AbueliA */
+      --azul-bg: #EFF6FF;
+      --azul-border: #2563EB;
+      --azul-solid: #1D4ED8;
+      --azul-dark: #1E3A8A;
+
+      --amarillo-bg: #FFFBEB;
+      --amarillo-border: #D97706;
+      --amarillo-solid: #B45309;
+      --amarillo-dark: #78350F;
+
+      --verde-bg: #F0FDF4;
+      --verde-border: #16A34A;
+      --verde-solid: #15803D;
+      --verde-dark: #14532D;
+
+      --alerta-bg: #FEF2F2;
+      --alerta-border: #DC2626;
+      --alerta-text: #991B1B;
+
+      --radius: 16px;
+      --btn-min-h: 56px;
+    }
+
+    body.cohort-75 {
+      --base-font: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: var(--base-font);
+      line-height: 1.5;
+      color: var(--text-main);
+      background: var(--bg-page);
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      min-height: var(--btn-min-h);
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 3px solid transparent;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      transition: transform 0.08s ease, box-shadow 0.12s ease;
+      user-select: none;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 4px solid #0284C7;
+      outline-offset: 3px;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+
+    /* Header & Cohort Bar */
+    .top-bar {
+      background: var(--bg-card);
+      border: 3px solid var(--border-main);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35em;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.85em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .cohort-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-cohort {
+      background: #F1F5F9;
+      color: var(--text-main);
+      border-color: #94A3B8;
+      font-size: 0.85em;
+      padding: 10px 16px;
+    }
+
+    .btn-cohort.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    .btn-pocket {
+      background: #EDE9FE;
+      color: #4C1D95;
+      border-color: #7C3AED;
+      font-size: 0.88em;
+    }
+
+    /* Safety Banners */
+    .safety-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .banner-cafeteria {
+      background: #EFF6FF;
+      border: 3px solid #3B82F6;
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      font-size: 0.88em;
+      color: #1E3A8A;
+      font-weight: 600;
+    }
+
+    .banner-salud {
+      background: #FFF7ED;
+      border: 3px solid #EA580C;
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      font-size: 0.88em;
+      color: #9A3412;
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* 3-Color Main Tabs */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .tabs-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-btn {
+      min-height: 68px;
+      font-size: 1em;
+      border-radius: var(--radius);
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+    }
+
+    .tab-btn small {
+      font-size: 0.72em;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .tab-azul {
+      background: var(--azul-bg);
+      color: var(--azul-dark);
+      border-color: var(--azul-border);
+    }
+    .tab-azul.active {
+      background: var(--azul-solid);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.28);
+    }
+
+    .tab-amarillo {
+      background: var(--amarillo-bg);
+      color: var(--amarillo-dark);
+      border-color: var(--amarillo-border);
+    }
+    .tab-amarillo.active {
+      background: var(--amarillo-solid);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.28);
+    }
+
+    .tab-verde {
+      background: var(--verde-bg);
+      color: var(--verde-dark);
+      border-color: var(--verde-border);
+    }
+    .tab-verde.active {
+      background: var(--verde-solid);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.28);
+    }
+
+    /* Panels */
+    .panel {
+      display: none;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 4px solid var(--border-main);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel-azul { border-color: var(--azul-border); }
+    .panel-amarillo { border-color: var(--amarillo-border); }
+    .panel-verde { border-color: var(--verde-border); }
+
+    .panel-header {
+      margin-top: 0;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border-main);
+    }
+
+    .panel-header h2 {
+      margin: 0 0 6px 0;
+      font-size: 1.3em;
+    }
+
+    .panel-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92em;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 3px solid #94A3B8;
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .input-row input[type="text"] {
+      flex: 1 1 260px;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* Category Chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip-btn {
+      background: #F1F5F9;
+      color: var(--text-main);
+      border-color: #94A3B8;
+      font-size: 0.9em;
+      padding: 10px 16px;
+    }
+
+    .chip-btn.selected {
+      background: var(--azul-solid);
+      color: #FFFFFF;
+      border-color: var(--azul-dark);
+    }
+
+    /* Action Buttons */
+    .btn-primary-azul {
+      background: var(--azul-solid);
+      color: #FFFFFF;
+      border-color: var(--azul-dark);
+    }
+
+    .btn-primary-amarillo {
+      background: var(--amarillo-solid);
+      color: #FFFFFF;
+      border-color: var(--amarillo-dark);
+    }
+
+    .btn-primary-verde {
+      background: var(--verde-solid);
+      color: #FFFFFF;
+      border-color: var(--verde-dark);
+    }
+
+    .btn-voice {
+      background: #E0F2FE;
+      color: #075985;
+      border-color: #0284C7;
+    }
+
+    .btn-voice.listening {
+      background: #DC2626;
+      color: #FFFFFF;
+      border-color: #991B1B;
+    }
+
+    .btn-secondary {
+      background: #F1F5F9;
+      color: var(--text-main);
+      border-color: #64748B;
+    }
+
+    .btn-danger {
+      background: #FEE2E2;
+      color: #991B1B;
+      border-color: #DC2626;
+    }
+
+    .btn-danger-confirm {
+      background: #DC2626;
+      color: #FFFFFF;
+      border-color: #7F1D1D;
+    }
+
+    /* Cards List */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .knowledge-card {
+      background: #F8FAFC;
+      border: 3px solid #CBD5E1;
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .knowledge-card.sample-badge-card {
+      border-color: #60A5FA;
+      background: #F8FAFF;
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--azul-bg);
+      color: var(--azul-dark);
+      border: 2px solid var(--azul-border);
+      font-size: 0.78em;
+      font-weight: 700;
+    }
+
+    .card-title {
+      margin: 0 0 8px 0;
+      font-size: 1.15em;
+    }
+
+    .card-body {
+      margin: 0 0 12px 0;
+      color: var(--text-main);
+      white-space: pre-wrap;
+    }
+
+    .card-keywords {
+      font-size: 0.82em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Training Section (Amarillo) */
+    .threshold-box {
+      background: var(--amarillo-bg);
+      border: 3px solid var(--amarillo-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .threshold-value {
+      font-size: 1.4em;
+      font-weight: 800;
+      color: var(--amarillo-dark);
+    }
+
+    .kw-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 2px solid #D97706;
+      color: #78350F;
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin: 4px;
+      font-size: 0.82em;
+      font-weight: 700;
+    }
+
+    .kw-pill button {
+      min-height: 32px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.85em;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #D97706;
+    }
+
+    /* Giant Answer Box (Verde) */
+    .giant-answer-box {
+      margin-top: 22px;
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 4px solid var(--verde-border);
+      background: var(--verde-bg);
+    }
+
+    .giant-answer-box.no-match {
+      border-color: #D97706;
+      background: #FFFBEB;
+    }
+
+    .giant-answer-text {
+      font-size: 1.45em;
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 12px 0;
+      white-space: pre-wrap;
+    }
+
+    .health-ethics-alert {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #FFF7ED;
+      border: 3px solid #EA580C;
+      color: #9A3412;
+      font-weight: 700;
+      font-size: 0.95em;
+    }
+
+    .health-ethics-alert.urgent {
+      background: #FEF2F2;
+      border-color: #DC2626;
+      color: #991B1B;
+    }
+
+    /* Countdown Overlay (3s tap_to_snap) */
+    .countdown-banner {
+      display: none;
+      margin: 14px 0;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: #1E293B;
+      color: #FFFFFF;
+      border: 4px solid #38BDF8;
+      text-align: center;
+    }
+
+    .countdown-banner.visible {
+      display: block;
+    }
+
+    .countdown-number {
+      font-size: 2.4em;
+      font-weight: 900;
+      color: #38BDF8;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    /* Modals (Cohort Welcome & Pocket QR) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      z-index: 1000;
+      padding: 16px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 4px solid #0F172A;
+      max-width: 720px;
+      width: 100%;
+      padding: 26px;
+      margin: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .cohort-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 600px) {
+      .cohort-choice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cohort-big-card {
+      min-height: 150px;
+      flex-direction: column;
+      padding: 20px;
+      background: #F8FAFC;
+      border: 4px solid #2563EB;
+      color: #0F172A;
+      text-align: center;
+    }
+
+    .cohort-big-card:hover {
+      background: #EFF6FF;
+    }
+
+    .qr-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      border-radius: var(--radius);
+      margin: 16px 0;
+    }
+
+    #qrCanvas {
+      max-width: 100%;
+      height: auto;
+      image-rendering: pixelated;
+      border: 8px solid #FFFFFF;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+
+    .status-toast {
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin: 12px 0;
+      display: none;
+    }
+
+    .status-toast.visible {
+      display: block;
+    }
+
+    .toast-ok {
+      background: #DCFCE7;
+      color: #14532D;
+      border: 2px solid #16A34A;
+    }
+
+    .toast-warn {
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 2px solid #DC2626;
+    }
+
+    .helper-note {
+      font-size: 0.84em;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MODAL INICIAL: ADAPTACIÓN ERGONÓMICA EN 60s -->
+  <div id="cohortModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cohortModalTitle">
+    <div class="modal-card">
+      <h2 id="cohortModalTitle" style="margin-top:0;">👋 ¡Bienvenido/a a AbueliA!</h2>
+      <p>Tu <strong>Guardián de Conocimiento Propio</strong> funciona 100% sin internet y responde <strong>solo</strong> con lo que tú guardes.</p>
+      <p><strong>Paso 1 (en 60 segundos):</strong> Elige el tamaño de letra y velocidad de voz más cómodos para ti (puedes cambiarlo después):</p>
+
+      <div class="cohort-choice-grid">
+        <button type="button" class="cohort-big-card" onclick="selectCohort('60-74', true)">
+          <span style="font-size:1.4em;">👓 60 – 74 años</span>
+          <span style="font-weight:600; font-size:0.9em;">Letra grande (20 px)</span>
+          <span style="font-weight:600; font-size:0.85em; color:#1D4ED8;">Voz pausada (0.90x)</span>
+        </button>
+
+        <button type="button" class="cohort-big-card" onclick="selectCohort('75+', true)">
+          <span style="font-size:1.4em;">🔎 75+ años</span>
+          <span style="font-weight:600; font-size:0.9em;">Letra extra grande (24 px)</span>
+          <span style="font-weight:600; font-size:0.85em; color:#1D4ED8;">Voz muy clara (0.82x)</span>
+        </button>
+      </div>
+
+      <div class="banner-cafeteria" style="margin-top:12px;">
+        ☕ <strong>Regla de la Cafetería:</strong> La IA es como hablar en voz alta en una cafetería. Sirve para recetas, remedios caseros o memorias; <strong>nunca guardes cédula, claves, direcciones ni cuentas bancarias</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PASO AL BOLSILLO (QR OFFLINE + JSON) -->
+  <div id="pocketModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pocketModalTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <h2 id="pocketModalTitle" style="margin:0;">📱 Llevar al Bolsillo (QR y Respaldo)</h2>
+        <button type="button" class="btn-secondary" onclick="closePocketModal()">✖ Cerrar</button>
+      </div>
+
+      <p class="helper-note">Todo se genera aquí mismo en tu computador, <strong>sin internet y sin enviar datos a ningún servidor</strong>.</p>
+
+      <div class="form-group" style="margin-top:14px;">
+        <label class="form-label" for="qrModeSelect">¿Qué quieres poner dentro del Código QR?</label>
+        <div class="chip-group" style="margin-bottom:10px;">
+          <button type="button" id="qrModeSummaryBtn" class="chip-btn selected" onclick="setQrMode('summary')">📒 Resumen de mi cuaderno</button>
+          <button type="button" id="qrModeSingleBtn" class="chip-btn" onclick="setQrMode('single')">📄 Una tarjeta elegida</button>
+        </div>
+        <div id="qrSinglePickerWrap" class="hidden" style="margin-top:10px;">
+          <label class="form-label" for="qrEntrySelect">Elige la tarjeta para el QR:</label>
+          <select id="qrEntrySelect" onchange="renderQrCode()" style="width:100%; padding:12px; border-radius:12px; border:3px solid #94A3B8;"></select>
+        </div>
+      </div>
+
+      <div class="qr-wrapper">
+        <canvas id="qrCanvas" width="320" height="320" aria-label="Código QR de tu conocimiento"></canvas>
+        <div id="qrInfoText" class="helper-note" style="text-align:center;"></div>
+        <div class="card-actions" style="justify-content:center;">
+          <button type="button" class="btn-primary-azul" onclick="downloadQrImage()">⬇️ Descargar imagen QR</button>
+        </div>
+      </div>
+
+      <hr style="border:none; border-top:2px solid #E2E8F0; margin:20px 0;">
+
+      <h3 style="margin:0 0 10px 0;">💾 Copia de seguridad en archivo local (.json)</h3>
+      <p class="helper-note">Guarda todo tu cuaderno en una memoria USB o en tu carpeta, o cárgalo en otro computador.</p>
+      <div class="card-actions" style="margin-top:12px;">
+        <button type="button" class="btn-primary-verde" onclick="exportJsonBackup()">💾 Guardar copia (.json)</button>
+        <button type="button" class="btn-secondary" onclick="triggerImportJson()">📂 Cargar copia (.json)</button>
+        <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" onchange="handleImportJson(event)">
+      </div>
+      <div id="pocketToast" class="status-toast"></div>
+    </div>
+  </div>
+
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <h1>🛡️ Guardián de Conocimiento Propio</h1>
+        <span class="brand-sub">AbueliA Vía B • 100% Offline • Cero Alucinaciones • Clic Único</span>
+      </div>
+
+      <div class="cohort-controls">
+        <button type="button" id="btnCohort60" class="btn-cohort active" onclick="selectCohort('60-74', false)">60–74 años (20px • 0.90x)</button>
+        <button type="button" id="btnCohort75" class="btn-cohort" onclick="selectCohort('75+', false)">75+ años (24px • 0.82x)</button>
+        <button type="button" class="btn-pocket" onclick="openPocketModal()">📱 QR y Respaldo</button>
+      </div>
+    </header>
+
+    <section class="safety-strip" aria-label="Reglas de seguridad y ética">
+      <div class="banner-cafeteria">
+        ☕ <strong>Regla de la Cafetería:</strong> Nunca guardes cédula, claves, direcciones ni cuentas bancarias. Solo recetas, bienestar u oficios.
+      </div>
+      <div class="banner-salud">
+        <span>🩺 <strong>Regla Ética de Salud (Activa):</strong> Nunca diagnostiques ni cambies dosis médicas; ante dolor fuerte o emergencia, indica llamar a un familiar o urgencias.</span>
+        <button type="button" id="toggleHealthRuleBtn" class="btn-secondary" style="min-height:44px; font-size:0.82em; padding:6px 12px;" onclick="toggleHealthRule()">✅ Protección Salud: ON</button>
+      </div>
+    </section>
+
+    <!-- NAVEGACIÓN POR CÓDIGO DE COLORES ÚNICO -->
+    <nav class="tabs-nav" aria-label="Pasos de tu IA">
+      <button type="button" id="tabBtnAzul" class="tab-btn tab-azul active" onclick="switchTab('azul')">
+        <span>🟦 1. Mi Conocimiento</span>
+        <small>Ejemplos: recetas, bienestar u oficio</small>
+      </button>
+      <button type="button" id="tabBtnAmarillo" class="tab-btn tab-amarillo" onclick="switchTab('amarillo')">
+        <span>🟨 2. Entrenar y Organizar</span>
+        <small>Palabras clave y umbral anti-inventos</small>
+      </button>
+      <button type="button" id="tabBtnVerde" class="tab-btn tab-verde" onclick="switchTab('verde')">
+        <span>🟩 3. Probar y Usar</span>
+        <small>Preguntar y escuchar en voz alta</small>
+      </button>
+    </nav>
+
+    <!-- CUENTA REGRESIVA GLOBAL DE VOZ (3 SEGUNDOS TAP-TO-SNAP) -->
+    <div id="voiceCountdownBanner" class="countdown-banner" role="status" aria-live="polite">
+      <div id="voiceCountdownTitle" style="font-weight:700;">Prepárate para hablar...</div>
+      <div id="voiceCountdownNum" class="countdown-number">3</div>
+      <button type="button" class="btn-danger" onclick="cancelVoiceAction()">⏹️ Cancelar dictado</button>
+    </div>
+
+    <!-- PANEL 1: AZUL — EJEMPLOS / MI CONOCIMIENTO -->
+    <section id="panelAzul" class="panel panel-azul active" aria-labelledby="headingAzul">
+      <div class="panel-header">
+        <h2 id="headingAzul">🟦 Mi Conocimiento (Ejemplos Guardados)</h2>
+        <p>Guarda aquí tus recetas, rutinas de bienestar o memorias de oficio. La IA responderá <strong>únicamente</strong> con lo que esté en esta lista.</p>
+      </div>
+
+      <div id="formContainer">
+        <input type="hidden" id="editingEntryId" value="">
+
+        <div class="form-group">
+          <span class="form-label">1. Elige una categoría (un solo clic):</span>
+          <div class="chip-group" id="categoryChips">
+            <button type="button" class="chip-btn selected" data-cat="Receta" onclick="selectCategory('Receta')">🍲 Receta</button>
+            <button type="button" class="chip-btn" data-cat="Bienestar / Salud" onclick="selectCategory('Bienestar / Salud')">💚 Bienestar / Salud</button>
+            <button type="button" class="chip-btn" data-cat="Memoria / Oficio" onclick="selectCategory('Memoria / Oficio')">📖 Memoria / Oficio</button>
+            <button type="button" class="chip-btn" data-cat="Otro" onclick="selectCategory('Otro')">📝 Otro</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="entryTitle">2. Título o tema (ej. "Agua de panela con jengibre"):</label>
+          <div class="input-row">
+            <input type="text" id="entryTitle" placeholder="Escribe o dicta el título...">
+            <button type="button" class="btn-voice" onclick="startDictationFor('entryTitle')">🎤 Dictar título (3s)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="entryContent">3. Respuesta exacta que dirá tu IA:</label>
+          <textarea id="entryContent" placeholder="Escribe o dicta exactamente qué quieres que responda tu cuaderno..."></textarea>
+          <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn-voice" onclick="startDictationFor('entryContent')">🎤 Dictar respuesta (3s)</button>
+            <span id="speechSupportHintAzul" class="helper-note"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="entryKeywords">4. Palabras clave extra (opcional, separadas por coma):</label>
+          <input type="text" id="entryKeywords" placeholder="Ej: tos, garganta, caliente, gripa">
+          <p class="helper-note">No te preocupes si lo dejas vacío: la IA también toma las palabras importantes del título y la respuesta.</p>
+        </div>
+
+        <div id="azulToast" class="status-toast"></div>
+
+        <div class="card-actions">
+          <button type="button" id="saveEntryBtn" class="btn-primary-azul" onclick="saveEntry()">💾 Guardar en mi cuaderno</button>
+          <button type="button" id="cancelEditBtn" class="btn-secondary hidden" onclick="resetForm()">✖ Cancelar edición</button>
+          <button type="button" class="btn-secondary" onclick="restoreSampleEntries()">✨ Restaurar ejemplos de muestra</button>
+        </div>
+      </div>
+
+      <h3 style="margin-top:28px; margin-bottom:8px;">📚 Tu Cuaderno Guardado (<span id="entriesCount">0</span>)</h3>
+      <div id="entriesList" class="cards-grid"></div>
+    </section>
+
+    <!-- PANEL 2: AMARILLO — ENTRENAR / ORGANIZAR -->
+    <section id="panelAmarillo" class="panel panel-amarillo" aria-labelledby="headingAmarillo">
+      <div class="panel-header">
+        <h2 id="headingAmarillo">🟨 Entrenar y Organizar (Cero Alucinaciones)</h2>
+        <p>Ajusta qué tan estricta es tu IA al buscar palabras clave y corrige qué responde ante preguntas difíciles.</p>
+      </div>
+
+      <div class="threshold-box">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <strong>Umbral mínimo de coincidencia:</strong>
+            <span id="thresholdDisplay" class="threshold-value">45%</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn-secondary" onclick="setThreshold(30)">Flexible (30%)</button>
+            <button type="button" class="btn-primary-amarillo" onclick="setThreshold(45)">Equilibrado (45%)</button>
+            <button type="button" class="btn-secondary" onclick="setThreshold(65)">Estricto (65%)</button>
+            <button type="button" class="btn-secondary" onclick="adjustThreshold(-5)">− 5%</button>
+            <button type="button" class="btn-secondary" onclick="adjustThreshold(5)">+ 5%</button>
+          </div>
+        </div>
+        <p class="helper-note" style="margin-top:10px; color:#78350F;">
+          Si una pregunta tiene menos de <strong id="thresholdHintPct">45%</strong> de coincidencia, la IA dirá claramente que <strong>no tiene esa información en tu cuaderno</strong> (nunca inventará).
+        </p>
+      </div>
+
+      <div style="background:#FFFBEB; border:3px solid #F59E0B; border-radius:16px; padding:18px; margin-bottom:20px;">
+        <h3 style="margin-top:0;">🧪 Prueba de Entrenamiento ("Engaña a tu IA")</h3>
+        <p class="helper-note">Escribe una pregunta difícil para ver qué tarjeta encuentra y qué puntaje saca:</p>
+        <div class="input-row">
+          <input type="text" id="trainTestInput" placeholder="Ej: ¿Qué tomo si me duele la garganta?">
+          <button type="button" class="btn-primary-amarillo" onclick="runTrainingTest()">🔍 Probar coincidencia</button>
+        </div>
+        <div id="trainTestResult" style="margin-top:14px;"></div>
+      </div>
+
+      <h3>🏷️ Palabras Clave Indexadas por Tarjeta</h3>
+      <p class="helper-note">Toca <strong>×</strong> para quitar una palabra o agrega una nueva palabra para que la IA la reconozca mejor.</p>
+      <div id="trainingIndexList" class="cards-grid"></div>
+    </section>
+
+    <!-- PANEL 3: VERDE — PROBAR / USAR -->
+    <section id="panelVerde" class="panel panel-verde" aria-labelledby="headingVerde">
+      <div class="panel-header">
+        <h2 id="headingVerde">🟩 Probar y Usar tu Guardián</h2>
+        <p>Haz una pregunta con tu voz o escribiendo. Recibirás la respuesta en letra gigante y en voz alta.</p>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:16px;">
+        <button type="button" id="askVoiceBtn" class="btn-voice" onclick="startAskByVoice()">🎤 Preguntar con mi voz (cuenta 3s)</button>
+        <button type="button" id="toggleAutoSpeakBtn" class="btn-secondary" onclick="toggleAutoSpeak()">🔊 Leer en voz alta: SÍ</button>
+        <button type="button" class="btn-secondary" onclick="stopSpeaking()">⏹️ Silenciar voz</button>
+      </div>
+      <div id="speechSupportHintVerde" class="helper-note" style="margin-bottom:14px;"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="askTextInput">O escribe tu pregunta aquí:</label>
+        <div class="input-row">
+          <input type="text" id="askTextInput" placeholder="Ej: ¿Cómo preparo el agua de panela?">
+          <button type="button" class="btn-primary-verde" onclick="askQuestionFromInput()">🟢 Preguntar ahora</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <span class="form-label">Preguntas rápidas de tu cuaderno (1 clic):</span>
+        <div id="quickAskChips" class="chip-group"></div>
+      </div>
+
+      <div id="answerContainer" class="giant-answer-box hidden" aria-live="polite">
+        <div id="answerMeta" style="font-size:0.85em; font-weight:700; color:#14532D;"></div>
+        <div id="answerGiantText" class="giant-answer-text"></div>
+        <div id="answerHealthAlert" class="health-ethics-alert hidden"></div>
+        <div class="card-actions" style="margin-top:16px;">
+          <button type="button" class="btn-primary-verde" onclick="speakCurrentAnswer()">🔊 Escuchar otra vez</button>
+          <button type="button" class="btn-secondary" onclick="stopSpeaking()">⏹️ Detener voz</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. ESTADO Y PERSISTENCIA LOCAL (OFFLINE-FIRST)
+         ========================================================= */
+      var STORAGE_KEY = 'abuelia_guardian_memoria_v1';
+
+      var SAMPLE_ENTRIES = [
+        {
+          id: 'sample-receta-1',
+          category: 'Receta',
+          title: 'Agua de panela con jengibre y limón',
+          content: 'Hierve 2 tazas de agua con un trozo de panela al gusto y 3 rodajas finas de jengibre fresco durante 5 minutos. Apaga el fuego, agrega el jugo de medio limón y tómalo tibio.',
+          keywords: ['panela', 'jengibre', 'limon', 'garganta', 'bebida', 'caliente', 'receta'],
+          isSample: true
+        },
+        {
+          id: 'sample-bienestar-1',
+          category: 'Bienestar / Salud',
+          title: 'Rutina suave para las manos y caminata',
+          content: 'En la mañana, abre y cierra suavemente los dedos 10 veces sin forzar. Luego camina 15 minutos a paso tranquilo en un lugar plano y toma un vaso de agua.',
+          keywords: ['manos', 'dedos', 'estiramiento', 'caminata', 'ejercicio', 'rutina', 'mañana', 'bienestar'],
+          isSample: true
+        }
+      ];
+
+      var state = {
+        cohort: '60-74',
+        cohortChosen: false,
+        threshold: 45,
+        autoSpeak: true,
+        healthRuleActive: true,
+        selectedCategory: 'Receta',
+        entries: [],
+        lastAnswerText: '',
+        qrMode: 'summary'
+      };
+
+      var STOPWORDS = {
+        'el': 1, 'la': 1, 'los': 1, 'las': 1, 'un': 1, 'una': 1, 'unos': 1, 'unas': 1,
+        'de': 1, 'del': 1, 'al': 1, 'a': 1, 'en': 1, 'con': 1, 'por': 1, 'para': 1,
+        'que': 1, 'como': 1, 'cual': 1, 'cuando': 1, 'donde': 1, 'quien': 1,
+        'y': 1, 'o': 1, 'pero': 1, 'si': 1, 'no': 1, 'es': 1, 'son': 1, 'esta': 1,
+        'mi': 1, 'tu': 1, 'su': 1, 'me': 1, 'te': 1, 'se': 1, 'lo': 1, 'le': 1,
+        'mas': 1, 'muy': 1, 'sin': 1, 'sobre': 1, 'entre': 1, 'hacia': 1, 'hasta': 1,
+        'hacer': 1, 'hago': 1, 'tengo': 1, 'tiene': 1, 'puedo': 1, 'debo': 1, 'algo': 1
+      };
+
+      var HEALTH_KEYWORDS = [
+        'salud', 'bienestar', 'dolor', 'pastilla', 'pastillas', 'medicina', 'medicinas',
+        'medicamento', 'medicamentos', 'dosis', 'remedio', 'presion', 'azucar',
+        'diabetes', 'fiebre', 'mareo', 'cabeza', 'pecho', 'corazon', 'urgencia',
+        'urgencias', 'emergencia', 'medico', 'doctor', 'sangre', 'herida', 'desmayo'
+      ];
+
+      var URGENT_KEYWORDS = [
+        'dolor fuerte', 'pecho', 'emergencia', 'urgencias', 'urgencia', 'desmayo',
+        'no puedo respirar', 'sangrado', 'infarto', 'grave'
+      ];
+
+      var activeDeleteConfirmId = null;
+      var voiceTimer = null;
+      var activeRecognition = null;
+
+      function normalizeText(str) {
+        return String(str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function tokenize(str) {
+        var norm = normalizeText(str);
+        if (!norm) return [];
+        var parts = norm.split(' ');
+        var out = [];
+        var seen = {};
+        for (var i = 0; i < parts.length; i++) {
+          var w = parts[i];
+          if (w.length >= 3 && !STOPWORDS[w] && !seen[w]) {
+            seen[w] = true;
+            out.push(w);
+          }
+        }
+        return out;
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state.cohort = parsed.cohort === '75+' ? '75+' : '60-74';
+              state.cohortChosen = Boolean(parsed.cohortChosen);
+              state.threshold = typeof parsed.threshold === 'number' ? parsed.threshold : 45;
+              state.autoSpeak = parsed.autoSpeak !== false;
+              state.healthRuleActive = parsed.healthRuleActive !== false;
+              if (Array.isArray(parsed.entries)) {
+                state.entries = parsed.entries;
+              }
+            }
+          }
+        } catch (e) {
+          // Modo seguro si localStorage está bloqueado
+        }
+
+        if (!state.entries || state.entries.length === 0) {
+          // Solo precargar muestras la primera vez que no existe estado guardado
+          try {
+            if (!localStorage.getItem(STORAGE_KEY)) {
+              state.entries = JSON.parse(JSON.stringify(SAMPLE_ENTRIES));
+            }
+          } catch (e2) {
+            state.entries = JSON.parse(JSON.stringify(SAMPLE_ENTRIES));
+          }
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            cohort: state.cohort,
+            cohortChosen: state.cohortChosen,
+            threshold: state.threshold,
+            autoSpeak: state.autoSpeak,
+            healthRuleActive: state.healthRuleActive,
+            entries: state.entries
+          }));
+        } catch (e) {
+          // Ignorar si almacenamiento lleno/bloqueado
+        }
+      }
+
+      /* =========================================================
+         2. ADAPTACIÓN ERGONÓMICA (60-74 vs 75+)
+         ========================================================= */
+      window.selectCohort = function (cohort, closeWelcome) {
+        state.cohort = cohort === '75+' ? '75+' : '60-74';
+        state.cohortChosen = true;
+        applyCohortUI();
+        saveState();
+        if (closeWelcome) {
+          document.getElementById('cohortModal').classList.remove('open');
+        }
+      };
+
+      function applyCohortUI() {
+        var is75 = state.cohort === '75+';
+        document.body.classList.toggle('cohort-75', is75);
+        document.getElementById('btnCohort60').classList.toggle('active', !is75);
+        document.getElementById('btnCohort75').classList.toggle('active', is75);
+      }
+
+      function getVoiceRate() {
+        return state.cohort === '75+' ? 0.82 : 0.90;
+      }
+
+      /* =========================================================
+         3. NAVEGACIÓN DE PESTAÑAS Y REGLA DE SALUD
+         ========================================================= */
+      window.switchTab = function (tab) {
+        var map = {
+          azul: { btn: 'tabBtnAzul', panel: 'panelAzul' },
+          amarillo: { btn: 'tabBtnAmarillo', panel: 'panelAmarillo' },
+          verde: { btn: 'tabBtnVerde', panel: 'panelVerde' }
+        };
+        for (var k in map) {
+          var isTarget = k === tab;
+          document.getElementById(map[k].btn).classList.toggle('active', isTarget);
+          document.getElementById(map[k].panel).classList.toggle('active', isTarget);
+        }
+        if (tab === 'amarillo') renderTrainingList();
+        if (tab === 'verde') renderQuickAskChips();
+      };
+
+      window.toggleHealthRule = function () {
+        state.healthRuleActive = !state.healthRuleActive;
+        updateHealthRuleButton();
+        saveState();
+      };
+
+      function updateHealthRuleButton() {
+        var btn = document.getElementById('toggleHealthRuleBtn');
+        btn.textContent = state.healthRuleActive ? '✅ Protección Salud: ON' : '⚠️ Protección Salud: OFF';
+      }
+
+      /* =========================================================
+         4. VOZ: LECTURA (speechSynthesis) Y DICTADO (3s tap_to_snap)
+         ========================================================= */
+      function getSpeechRecognitionCtor() {
+        return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+      }
+
+      function updateSpeechSupportHints() {
+        var hasSR = Boolean(getSpeechRecognitionCtor());
+        var msg = hasSR
+          ? '🎤 Dictado por voz listo: haz 1 clic y espera la cuenta de 3 segundos.'
+          : 'ℹ️ Tu navegador no soporta dictado por voz aquí. Puedes escribir normalmente con el teclado.';
+        document.getElementById('speechSupportHintAzul').textContent = msg;
+        document.getElementById('speechSupportHintVerde').textContent = msg;
+        if (!hasSR) {
+          document.getElementById('askVoiceBtn').disabled = true;
+          document.getElementById('askVoiceBtn').textContent = '🎤 Dictado no disponible (usa texto)';
+        }
+      }
+
+      function speakText(text) {
+        if (!('speechSynthesis' in window) || !text) return;
+        try {
+          window.speechSynthesis.cancel();
+          var utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'es-ES';
+          utter.rate = getVoiceRate();
+          utter.pitch = 1.0;
+
+          var voices = window.speechSynthesis.getVoices();
+          for (var i = 0; i < voices.length; i++) {
+            if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('es') === 0) {
+              utter.voice = voices[i];
+              break;
+            }
+          }
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          // Silencioso si no hay síntesis disponible
+        }
+      }
+
+      window.stopSpeaking = function () {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      };
+
+      window.speakCurrentAnswer = function () {
+        if (state.lastAnswerText) {
+          speakText(state.lastAnswerText);
+        }
+      };
+
+      window.toggleAutoSpeak = function () {
+        state.autoSpeak = !state.autoSpeak;
+        updateAutoSpeakBtn();
+        saveState();
+      };
+
+      function updateAutoSpeakBtn() {
+        document.getElementById('toggleAutoSpeakBtn').textContent =
+          state.autoSpeak ? '🔊 Leer en voz alta: SÍ' : '🔇 Leer en voz alta: NO';
+      }
+
+      window.cancelVoiceAction = function () {
+        if (voiceTimer) {
+          clearInterval(voiceTimer);
+          voiceTimer = null;
+        }
+        if (activeRecognition) {
+          try { activeRecognition.abort(); } catch (e) {}
+          activeRecognition = null;
+        }
+        document.getElementById('voiceCountdownBanner').classList.remove('visible');
+      };
+
+      function startVoiceWithCountdown(label, onTranscript) {
+        var SR = getSpeechRecognitionCtor();
+        if (!SR) {
+          showToast('azulToast', 'Este navegador no soporta dictado por voz. Escribe el texto en el recuadro.', true);
+          return;
+        }
+
+        cancelVoiceAction();
+        stopSpeaking();
+
+        var banner = document.getElementById('voiceCountdownBanner');
+        var titleEl = document.getElementById('voiceCountdownTitle');
+        var numEl = document.getElementById('voiceCountdownNum');
+
+        var seconds = 3;
+        titleEl.textContent = label + ' — Empezamos en:';
+        numEl.textContent = String(seconds);
+        banner.classList.add('visible');
+
+        voiceTimer = setInterval(function () {
+          seconds -= 1;
+          if (seconds > 0) {
+            numEl.textContent = String(seconds);
+          } else {
+            clearInterval(voiceTimer);
+            voiceTimer = null;
+            titleEl.textContent = '🔴 Escuchando ahora... habla claro';
+            numEl.textContent = '🎤';
+            beginRecognition(SR, onTranscript);
+          }
+        }, 1000);
+      }
+
+      function beginRecognition(SR, onTranscript) {
+        try {
+          var rec = new SR();
+          activeRecognition = rec;
+          rec.lang = 'es-ES';
+          rec.interimResults = false;
+          rec.maxAlternatives = 1;
+
+          rec.onresult = function (event) {
+            var transcript = '';
+            if (event.results && event.results[0] && event.results[0][0]) {
+              transcript = event.results[0][0].transcript;
+            }
+            cancelVoiceAction();
+            if (transcript) {
+              onTranscript(transcript);
+            }
+          };
+
+          rec.onerror = function () {
+            cancelVoiceAction();
+            showToast('azulToast', 'No se pudo escuchar el micrófono. Revisa permisos o escribe el texto.', true);
+          };
+
+          rec.onend = function () {
+            if (activeRecognition === rec) {
+              cancelVoiceAction();
+            }
+          };
+
+          rec.start();
+        } catch (e) {
+          cancelVoiceAction();
+          showToast('azulToast', 'No fue posible iniciar el micrófono en este navegador.', true);
+        }
+      }
+
+      window.startDictationFor = function (fieldId) {
+        startVoiceWithCountdown('Dictado de texto', function (text) {
+          var el = document.getElementById(fieldId);
+          el.value = el.value ? (el.value.trim() + ' ' + text) : text;
+          el.focus();
+        });
+      };
+
+      window.startAskByVoice = function () {
+        startVoiceWithCountdown('Tu pregunta por voz', function (text) {
+          document.getElementById('askTextInput').value = text;
+          processUserQuestion(text);
+        });
+      };
+
+      /* =========================================================
+         5. AZUL: GESTIÓN DE CONOCIMIENTO Y REGLA DE LA CAFETERÍA
+         ========================================================= */
+      window.selectCategory = function (cat) {
+        state.selectedCategory = cat;
+        var btns = document.querySelectorAll('#categoryChips .chip-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('selected', btns[i].getAttribute('data-cat') === cat);
+        }
+      };
+
+      function detectSensitiveData(text) {
+        var norm = normalizeText(text);
+        var sensitiveWords = ['cedula', 'contrasena', 'clave', 'tarjeta', 'cuenta bancaria', 'banco', 'pin', 'direccion exacta'];
+        for (var i = 0; i < sensitiveWords.length; i++) {
+          if (norm.indexOf(sensitiveWords[i]) !== -1) {
+            return sensitiveWords[i];
+          }
+        }
+        if (/\b\d{7,}\b/.test(text)) {
+          return 'número largo (posible documento o cuenta)';
+        }
+        return null;
+      }
+
+      function computeEntryKeywords(title, content, extraStr) {
+        var combined = tokenize(title + ' ' + content);
+        var extra = extraStr ? extraStr.split(',') : [];
+        var map = {};
+        var res = [];
+        for (var i = 0; i < extra.length; i++) {
+          var kwNorm = normalizeText(extra[i]);
+          if (kwNorm && !map[kwNorm]) {
+            map[kwNorm] = true;
+            res.push(kwNorm);
+          }
+        }
+        for (var j = 0; j < combined.length; j++) {
+          if (!map[combined[j]]) {
+            map[combined[j]] = true;
+            res.push(combined[j]);
+          }
+        }
+        return res;
+      }
+
+      window.saveEntry = function () {
+        var title = document.getElementById('entryTitle').value.trim();
+        var content = document.getElementById('entryContent').value.trim();
+        var kwInput = document.getElementById('entryKeywords').value.trim();
+        var editingId = document.getElementById('editingEntryId').value;
+
+        if (!title || !content) {
+          showToast('azulToast', 'Por favor escribe un título y la respuesta que debe decir tu IA.', true);
+          return;
+        }
+
+        var sensitive = detectSensitiveData(title + ' ' + content);
+        if (sensitive) {
+          showToast('azulToast', '☕ Regla de la Cafetería: detectamos "' + sensitive + '". No guardes cédulas, claves, direcciones ni cuentas bancarias.', true);
+          return;
+        }
+
+        var keywords = computeEntryKeywords(title, content, kwInput);
+
+        if (editingId) {
+          for (var i = 0; i < state.entries.length; i++) {
+            if (state.entries[i].id === editingId) {
+              state.entries[i].category = state.selectedCategory;
+              state.entries[i].title = title;
+              state.entries[i].content = content;
+              state.entries[i].keywords = keywords;
+              state.entries[i].isSample = false;
+              break;
+            }
+          }
+          showToast('azulToast', '✅ Tarjeta actualizada en tu cuaderno.', false);
+        } else {
+          state.entries.unshift({
+            id: 'entry-' + Date.now(),
+            category: state.selectedCategory,
+            title: title,
+            content: content,
+            keywords: keywords,
+            isSample: false
+          });
+          showToast('azulToast', '✅ Guardado en tu cuaderno.', false);
+        }
+
+        saveState();
+        resetForm();
+        renderEntriesList();
+      };
+
+      window.editEntry = function (id) {
+        for (var i = 0; i < state.entries.length; i++) {
+          var item = state.entries[i];
+          if (item.id === id) {
+            document.getElementById('editingEntryId').value = item.id;
+            selectCategory(item.category);
+            document.getElementById('entryTitle').value = item.title;
+            document.getElementById('entryContent').value = item.content;
+            document.getElementById('entryKeywords').value = (item.keywords || []).join(', ');
+            document.getElementById('saveEntryBtn').textContent = '💾 Actualizar tarjeta';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            break;
+          }
+        }
+      };
+
+      window.resetForm = function () {
+        document.getElementById('editingEntryId').value = '';
+        document.getElementById('entryTitle').value = '';
+        document.getElementById('entryContent').value = '';
+        document.getElementById('entryKeywords').value = '';
+        document.getElementById('saveEntryBtn').textContent = '💾 Guardar en mi cuaderno';
+        document.getElementById('cancelEditBtn').classList.add('hidden');
+      };
+
+      window.requestDeleteEntry = function (id) {
+        if (activeDeleteConfirmId === id) {
+          state.entries = state.entries.filter(function (e) { return e.id !== id; });
+          activeDeleteConfirmId = null;
+          saveState();
+          renderEntriesList();
+          showToast('azulToast', '🗑️ Tarjeta borrada de tu cuaderno.', false);
+        } else {
+          activeDeleteConfirmId = id;
+          renderEntriesList();
+        }
+      };
+
+      window.restoreSampleEntries = function () {
+        var existingIds = {};
+        for (var i = 0; i < state.entries.length; i++) {
+          existingIds[state.entries[i].id] = true;
+        }
+        for (var j = 0; j < SAMPLE_ENTRIES.length; j++) {
+          if (!existingIds[SAMPLE_ENTRIES[j].id]) {
+            state.entries.push(JSON.parse(JSON.stringify(SAMPLE_ENTRIES[j])));
+          }
+        }
+        saveState();
+        renderEntriesList();
+        showToast('azulToast', '✨ Ejemplos de muestra restaurados.', false);
+      };
+
+      window.speakEntryById = function (id) {
+        for (var i = 0; i < state.entries.length; i++) {
+          if (state.entries[i].id === id) {
+            speakText(state.entries[i].title + '. ' + state.entries[i].content);
+            break;
+          }
+        }
+      };
+
+      function renderEntriesList() {
+        var list = document.getElementById('entriesList');
+        document.getElementById('entriesCount').textContent = String(state.entries.length);
+        list.innerHTML = '';
+
+        if (state.entries.length === 0) {
+          list.innerHTML = '<div class="knowledge-card"><p style="margin:0;">Tu cuaderno está vacío. Agrega una receta, rutina o memoria arriba, o toca <strong>Restaurar ejemplos de muestra</strong>.</p></div>';
+          return;
+        }
+
+        for (var i = 0; i < state.entries.length; i++) {
+          var item = state.entries[i];
+          var card = document.createElement('article');
+          card.className = 'knowledge-card' + (item.isSample ? ' sample-badge-card' : '');
+
+          var isConfirming = activeDeleteConfirmId === item.id;
+          var sampleLabel = item.isSample ? ' • Ejemplo editable' : '';
+
+          card.innerHTML =
+            '<div class="card-top">' +
+              '<span class="cat-tag">' + escapeHtml(item.category) + sampleLabel + '</span>' +
+            '</div>' +
+            '<h4 class="card-title">' + escapeHtml(item.title) + '</h4>' +
+            '<p class="card-body">' + escapeHtml(item.content) + '</p>' +
+            '<div class="card-keywords"><strong>Palabras clave:</strong> ' + escapeHtml((item.keywords || []).slice(0, 10).join(', ')) + '</div>' +
+            '<div class="card-actions">' +
+              '<button type="button" class="btn-secondary" onclick="speakEntryById(\'' + item.id + '\')">🔊 Escuchar</button>' +
+              '<button type="button" class="btn-secondary" onclick="editEntry(\'' + item.id + '\')">✏️ Editar</button>' +
+              '<button type="button" class="' + (isConfirming ? 'btn-danger-confirm' : 'btn-danger') + '" onclick="requestDeleteEntry(\'' + item.id + '\')">' +
+                (isConfirming ? '⚠️ Confirmar borrar' : '🗑️ Borrar') +
+              '</button>' +
+            '</div>';
+
+          list.appendChild(card);
+        }
+      }
+
+      /* =========================================================
+         6. AMARILLO: INDEXACIÓN, UMBRAL Y ENTRENAMIENTO
+         ========================================================= */
+      window.setThreshold = function (val) {
+        state.threshold = Math.max(20, Math.min(90, val));
+        updateThresholdUI();
+        saveState();
+      };
+
+      window.adjustThreshold = function (delta) {
+        setThreshold(state.threshold + delta);
+      };
+
+      function updateThresholdUI() {
+        document.getElementById('thresholdDisplay').textContent = state.threshold + '%';
+        document.getElementById('thresholdHintPct').textContent = state.threshold + '%';
+      }
+
+      function scoreQuestionAgainstEntry(questionTokens, normQuestion, entry) {
+        if (questionTokens.length === 0) return { score: 0, matched: [] };
+
+        var entryKw = entry.keywords || [];
+        var normTitle = normalizeText(entry.title);
+        var matched = [];
+        var hits = 0;
+
+        for (var i = 0; i < questionTokens.length; i++) {
+          var qt = questionTokens[i];
+          var found = false;
+
+          for (var j = 0; j < entryKw.length; j++) {
+            var ek = normalizeText(entryKw[j]);
+            if (ek === qt || (qt.length >= 4 && ek.indexOf(qt) !== -1) || (ek.length >= 4 && qt.indexOf(ek) !== -1)) {
+              found = true;
+              break;
+            }
+          }
+
+          if (!found && normTitle.indexOf(qt) !== -1) {
+            found = true;
+          }
+
+          if (found) {
+            hits += 1;
+            matched.push(qt);
+          }
+        }
+
+        // Bonificación si el título completo o gran parte coincide
+        var ratio = hits / questionTokens.length;
+        if (normTitle && normQuestion.indexOf(normTitle) !== -1) {
+          ratio = Math.max(ratio, 0.95);
+        }
+
+        return {
+          score: Math.round(ratio * 100),
+          matched: matched
+        };
+      }
+
+      function findBestMatch(question) {
+        var qTokens = tokenize(question);
+        var normQ = normalizeText(question);
+        var best = null;
+
+        for (var i = 0; i < state.entries.length; i++) {
+          var res = scoreQuestionAgainstEntry(qTokens, normQ, state.entries[i]);
+          if (!best || res.score > best.score) {
+            best = {
+              entry: state.entries[i],
+              score: res.score,
+              matched: res.matched
+            };
+          }
+        }
+
+        return best;
+      }
+
+      window.removeKeywordFromEntry = function (entryId, kw) {
+        for (var i = 0; i < state.entries.length; i++) {
+          if (state.entries[i].id === entryId) {
+            state.entries[i].keywords = (state.entries[i].keywords || []).filter(function (k) {
+              return k !== kw;
+            });
+            saveState();
+            renderTrainingList();
+            break;
+          }
+        }
+      };
+
+      window.addKeywordToEntry = function (entryId) {
+        var input = document.getElementById('addKw-' + entryId);
+        if (!input) return;
+        var val = normalizeText(input.value);
+        if (!val) return;
+        for (var i = 0; i < state.entries.length; i++) {
+          if (state.entries[i].id === entryId) {
+            var kws = state.entries[i].keywords || [];
+            if (kws.indexOf(val) === -1) {
+              kws.push(val);
+              state.entries[i].keywords = kws;
+              saveState();
+              renderTrainingList();
+            }
+            break;
+          }
+        }
+      };
+
+      window.teachQuestionToEntry = function (entryId, question) {
+        var qTokens = tokenize(question);
+        for (var i = 0; i < state.entries.length; i++) {
+          if (state.entries[i].id === entryId) {
+            var kws = state.entries[i].keywords || [];
+            for (var j = 0; j < qTokens.length; j++) {
+              if (kws.indexOf(qTokens[j]) === -1) {
+                kws.push(qTokens[j]);
+              }
+            }
+            state.entries[i].keywords = kws;
+            saveState();
+            renderTrainingList();
+            runTrainingTest();
+            break;
+          }
+        }
+      };
+
+      window.runTrainingTest = function () {
+        var q = document.getElementById('trainTestInput').value.trim();
+        var out = document.getElementById('trainTestResult');
+        if (!q) {
+          out.innerHTML = '<p class="helper-note">Escribe una pregunta primero para probar.</p>';
+          return;
+        }
+        var best = findBestMatch(q);
+        if (!best) {
+          out.innerHTML = '<p>No hay tarjetas guardadas todavía.</p>';
+          return;
+        }
+
+        var passed = best.score >= state.threshold;
+        var html =
+          '<div class="knowledge-card" style="border-color:' + (passed ? '#16A34A' : '#D97706') + ';">' +
+            '<strong>Mejor coincidencia:</strong> ' + escapeHtml(best.entry.title) + ' (' + best.score + '%)<br>' +
+            '<strong>Estado:</strong> ' + (passed ? '✅ SÍ responde con esta tarjeta' : '⛔ NO alcanza el ' + state.threshold + '% (dirá que no sabe para no inventar)') + '<br>' +
+            '<strong>Palabras detectadas:</strong> ' + (best.matched.length ? escapeHtml(best.matched.join(', ')) : 'ninguna') +
+          '</div>';
+
+        if (state.entries.length > 0) {
+          html += '<div style="margin-top:10px;"><span class="helper-note">Si querías que respondiera otra tarjeta, enséñale estas palabras con 1 clic:</span><div class="chip-group" style="margin-top:6px;">';
+          for (var i = 0; i < state.entries.length; i++) {
+            html += '<button type="button" class="btn-secondary" style="min-height:44px; font-size:0.82em;" onclick="teachQuestionToEntry(\'' + state.entries[i].id + '\', \'' + escapeAttr(q) + '\')">➕ Enseñar a "' + escapeHtml(state.entries[i].title) + '"</button>';
+          }
+          html += '</div></div>';
+        }
+
+        out.innerHTML = html;
+      };
+
+      function renderTrainingList() {
+        var container = document.getElementById('trainingIndexList');
+        container.innerHTML = '';
+
+        if (state.entries.length === 0) {
+          container.innerHTML = '<div class="knowledge-card">Primero guarda tarjetas en 🟦 <strong>Mi Conocimiento</strong>.</div>';
+          return;
+        }
+
+        for (var i = 0; i < state.entries.length; i++) {
+          var item = state.entries[i];
+          var card = document.createElement('div');
+          card.className = 'knowledge-card';
+
+          var pillsHtml = '';
+          var kws = item.keywords || [];
+          for (var j = 0; j < kws.length; j++) {
+            pillsHtml += '<span class="kw-pill">' + escapeHtml(kws[j]) +
+              ' <button type="button" aria-label="Quitar palabra ' + escapeHtml(kws[j]) + '" onclick="removeKeywordFromEntry(\'' + item.id + '\', \'' + escapeAttr(kws[j]) + '\')">×</button></span>';
+          }
+
+          card.innerHTML =
+            '<h4 class="card-title">' + escapeHtml(item.title) + '</h4>' +
+            '<div style="margin-bottom:10px;">' + pillsHtml + '</div>' +
+            '<div class="input-row">' +
+              '<input type="text" id="addKw-' + item.id + '" placeholder="Agregar palabra clave nueva...">' +
+              '<button type="button" class="btn-primary-amarillo" onclick="addKeywordToEntry(\'' + item.id + '\')">➕ Agregar</button>' +
+            '</div>';
+
+          container.appendChild(card);
+        }
+      }
+
+      /* =========================================================
+         7. VERDE: PROBAR / USAR (CERO ALUCINACIONES + ÉTICA SALUD)
+         ========================================================= */
+      function renderQuickAskChips() {
+        var wrap = document.getElementById('quickAskChips');
+        wrap.innerHTML = '';
+        for (var i = 0; i < state.entries.length; i++) {
+          var item = state.entries[i];
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip-btn';
+          btn.textContent = '💬 ' + item.title;
+          btn.onclick = (function (title) {
+            return function () {
+              document.getElementById('askTextInput').value = title;
+              processUserQuestion(title);
+            };
+          })(item.title);
+          wrap.appendChild(btn);
+        }
+      }
+
+      window.askQuestionFromInput = function () {
+        var q = document.getElementById('askTextInput').value.trim();
+        if (!q) return;
+        processUserQuestion(q);
+      };
+
+      function touchesHealthTopic(text, matchedEntry) {
+        if (matchedEntry && matchedEntry.category === 'Bienestar / Salud') return true;
+        var norm = normalizeText(text);
+        for (var i = 0; i < HEALTH_KEYWORDS.length; i++) {
+          if (norm.indexOf(HEALTH_KEYWORDS[i]) !== -1) return true;
+        }
+        return false;
+      }
+
+      function isUrgentHealth(text) {
+        var norm = normalizeText(text);
+        for (var i = 0; i < URGENT_KEYWORDS.length; i++) {
+          if (norm.indexOf(URGENT_KEYWORDS[i]) !== -1) return true;
+        }
+        return false;
+      }
+
+      function processUserQuestion(question) {
+        var box = document.getElementById('answerContainer');
+        var metaEl = document.getElementById('answerMeta');
+        var textEl = document.getElementById('answerGiantText');
+        var healthEl = document.getElementById('answerHealthAlert');
+
+        var best = findBestMatch(question);
+        var hasMatch = best && best.score >= state.threshold;
+
+        box.classList.remove('hidden');
+
+        if (hasMatch) {
+          box.classList.remove('no-match');
+          metaEl.textContent = '✅ Encontrado en tu cuaderno (' + best.entry.category + ' • Coincidencia: ' + best.score + '%)';
+          textEl.textContent = best.entry.content;
+          state.lastAnswerText = best.entry.content;
+        } else {
+          box.classList.add('no-match');
+          metaEl.textContent = '🛡️ Respuesta segura (Cero Alucinaciones)';
+          var notFoundMsg = 'No tengo esa información en tu cuaderno guardado. No voy a inventar una respuesta. Puedes agregarla en la pestaña Azul (Mi Conocimiento).';
+          textEl.textContent = notFoundMsg;
+          state.lastAnswerText = notFoundMsg;
+        }
+
+        var combinedForHealth = question + ' ' + (hasMatch ? (best.entry.title + ' ' + best.entry.content) : '');
+        if (state.healthRuleActive && touchesHealthTopic(combinedForHealth, hasMatch ? best.entry : null)) {
+          var urgent = isUrgentHealth(question);
+          healthEl.classList.remove('hidden');
+          healthEl.classList.toggle('urgent', urgent);
+          healthEl.innerHTML = urgent
+            ? '🚨 <strong>ATENCIÓN URGENTE (Regla Ética de Salud):</strong> Si hay dolor fuerte o emergencia, llama de inmediato a un familiar o a urgencias. Nunca diagnostiques ni cambies dosis médicas.'
+            : '🩺 <strong>Regla Ética de Salud:</strong> Nunca diagnostiques ni cambies dosis médicas; ante dolor fuerte o emergencia, indica llamar a un familiar o urgencias.';
+        } else {
+          healthEl.classList.add('hidden');
+        }
+
+        if (state.autoSpeak) {
+          speakText(state.lastAnswerText);
+        }
+      }
+
+      /* =========================================================
+         8. PASO AL BOLSILLO: RESPALDO JSON + QR 100% OFFLINE (JS PURO)
+         ========================================================= */
+      window.openPocketModal = function () {
+        document.getElementById('pocketModal').classList.add('open');
+        populateQrEntrySelect();
+        renderQrCode();
+      };
+
+      window.closePocketModal = function () {
+        document.getElementById('pocketModal').classList.remove('open');
+      };
+
+      window.setQrMode = function (mode) {
+        state.qrMode = mode;
+        document.getElementById('qrModeSummaryBtn').classList.toggle('selected', mode === 'summary');
+        document.getElementById('qrModeSingleBtn').classList.toggle('selected', mode === 'single');
+        document.getElementById('qrSinglePickerWrap').classList.toggle('hidden', mode !== 'single');
+        renderQrCode();
+      };
+
+      function populateQrEntrySelect() {
+        var sel = document.getElementById('qrEntrySelect');
+        sel.innerHTML = '';
+        for (var i = 0; i < state.entries.length; i++) {
+          var opt = document.createElement('option');
+          opt.value = state.entries[i].id;
+          opt.textContent = state.entries[i].title;
+          sel.appendChild(opt);
+        }
+      }
+
+      function buildQrPayload() {
+        if (state.entries.length === 0) {
+          return 'AbueliA Guardián de Memoria: cuaderno vacío.';
+        }
+        if (state.qrMode === 'single') {
+          var id = document.getElementById('qrEntrySelect').value;
+          for (var i = 0; i < state.entries.length; i++) {
+            if (state.entries[i].id === id) {
+              var e = state.entries[i];
+              var txt = 'AbueliA [' + e.category + ']\n' + e.title + ':\n' + e.content;
+              if (state.healthRuleActive && e.category === 'Bienestar / Salud') {
+                txt += '\n(Regla Salud: no diagnosticar ni cambiar dosis)';
+              }
+              return txt.slice(0, 700);
+            }
+          }
+        }
+        var lines = ['Mi Cuaderno AbueliA:'];
+        for (var j = 0; j < state.entries.length; j++) {
+          lines.push('- ' + state.entries[j].title + ': ' + state.entries[j].content);
+          if (lines.join('\n').length > 650) break;
+        }
+        return lines.join('\n').slice(0, 700);
+      }
+
+      window.renderQrCode = function () {
+        var payload = buildQrPayload();
+        var canvas = document.getElementById('qrCanvas');
+        var infoEl = document.getElementById('qrInfoText');
+        try {
+          var matrix = generateQrMatrix(payload);
+          drawQrToCanvas(matrix, canvas, 320);
+          infoEl.textContent = 'QR listo offline (' + matrix.length + '×' + matrix.length + ' módulos • ' + payload.length + ' caracteres). Escanéalo con la cámara de tu celular.';
+        } catch (err) {
+          infoEl.textContent = 'El texto es demasiado largo para un solo QR. Elige "Una tarjeta elegida" o usa el respaldo .json.';
+        }
+      };
+
+      window.downloadQrImage = function () {
+        var canvas = document.getElementById('qrCanvas');
+        var link = document.createElement('a');
+        link.download = 'abuelia_guardian_qr.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+
+      window.exportJsonBackup = function () {
+        var payload = {
+          app: 'AbueliA Guardián de Conocimiento Propio',
+          exportedAt: new Date().toISOString(),
+          cohort: state.cohort,
+          threshold: state.threshold,
+          healthRuleActive: state.healthRuleActive,
+          entries: state.entries
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'guardian_memoria_abuelia.json';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast('pocketToast', '✅ Copia guardada en tu dispositivo.', false);
+      };
+
+      window.triggerImportJson = function () {
+        document.getElementById('importJsonInput').click();
+      };
+
+      window.handleImportJson = function (event) {
+        var file = event.target.files && event.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            var data = JSON.parse(e.target.result);
+            if (!data || !Array.isArray(data.entries)) {
+              showToast('pocketToast', 'El archivo no tiene el formato de AbueliA.', true);
+              return;
+            }
+            state.entries = data.entries;
+            if (typeof data.threshold === 'number') state.threshold = data.threshold;
+            if (data.cohort === '60-74' || data.cohort === '75+') state.cohort = data.cohort;
+            saveState();
+            applyCohortUI();
+            updateThresholdUI();
+            renderEntriesList();
+            populateQrEntrySelect();
+            renderQrCode();
+            showToast('pocketToast', '✅ Cuaderno cargado correctamente (' + state.entries.length + ' tarjetas).', false);
+          } catch (err) {
+            showToast('pocketToast', 'No se pudo leer el archivo JSON.', true);
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+      };
+
+      /* =========================================================
+         9. GENERADOR DE CÓDIGO QR ESTÁNDAR EN JS PURO (EC LEVEL L)
+         Soporta Versiones 1 a 20 en modo Byte (UTF-8)
+         ========================================================= */
+      var QR_CAP_L = [
+        0,
+        17, 32, 53, 78, 106, 134, 154, 192, 230, 271,
+        321, 367, 425, 458, 520, 586, 644, 718, 792, 858
+      ];
+
+      // [numBlocksGroup1, dataCodewordsGroup1, numBlocksGroup2, dataCodewordsGroup2, ecCodewordsPerBlock]
+      var QR_RS_L = [
+        null,
+        [1, 19, 0, 0, 7],
+        [1, 34, 0, 0, 10],
+        [1, 55, 0, 0, 15],
+        [1, 80, 0, 0, 20],
+        [1, 108, 0, 0, 26],
+        [2, 68, 0, 0, 18],
+        [2, 78, 0, 0, 20],
+        [2, 97, 0, 0, 24],
+        [2, 116, 0, 0, 30],
+        [2, 68, 2, 69, 18],
+        [4, 81, 0, 0, 20],
+        [2, 92, 2, 93, 24],
+        [4, 107, 0, 0, 26],
+        [3, 115, 1, 116, 30],
+        [5, 87, 1, 88, 22],
+        [5, 98, 1, 99, 24],
+        [1, 107, 5, 108, 28],
+        [5, 120, 1, 121, 30],
+        [3, 113, 4, 114, 28],
+        [3, 107, 5, 108, 28]
+      ];
+
+      var ALIGN_POS = [
+        [],
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90]
+      ];
+
+      var GF_EXP = new Array(512);
+      var GF_LOG = new Array(256);
+      (function initGF() {
+        var x = 1;
+        for (var i = 0; i < 255; i++) {
+          GF_EXP[i] = x;
+          GF_LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (var j = 255; j < 512; j++) {
+          GF_EXP[j] = GF_EXP[j - 255];
+        }
+      })();
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+      }
+
+      function rsGeneratorPoly(ecLen) {
+        var poly = [1];
+        for (var i = 0; i < ecLen; i++) {
+          var next = new Array(poly.length + 1);
+          for (var k = 0; k < next.length; k++) next[k] = 0;
+          var root = GF_EXP[i];
+          for (var j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], root);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsComputeEC(data, ecLen) {
+        var gen = rsGeneratorPoly(ecLen);
+        var res = new Array(data.length + ecLen);
+        for (var i = 0; i < res.length; i++) res[i] = i < data.length ? data[i] : 0;
+        for (var j = 0; j < data.length; j++) {
+          var factor = res[j];
+          if (factor !== 0) {
+            for (var k = 0; k < gen.length; k++) {
+              res[j + k] ^= gfMul(gen[k], factor);
+            }
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      function utf8Bytes(str) {
+        var out = [];
+        for (var i = 0; i < str.length; i++) {
+          var c = str.charCodeAt(i);
+          if (c < 0x80) {
+            out.push(c);
+          } else if (c < 0x800) {
+            out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+          } else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+            var c2 = str.charCodeAt(++i);
+            var cp = 0x10000 + (((c & 0x3ff) << 10) | (c2 & 0x3ff));
+            out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3f), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+          } else {
+            out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+          }
+        }
+        return out;
+      }
+
+      function generateQrMatrix(text) {
+        var bytes = utf8Bytes(text);
+        var version = 1;
+        while (version <= 20 && bytes.length > QR_CAP_L[version]) {
+          version++;
+        }
+        if (version > 20) throw new Error('Texto demasiado largo');
+
+        var rsInfo = QR_RS_L[version];
+        var totalDataCodewords = rsInfo[0] * rsInfo[1] + rsInfo[2] * rsInfo[3];
+        var ecLen = rsInfo[4];
+
+        // Bit buffer
+        var bits = [];
+        function pushBits(val, len) {
+          for (var b = len - 1; b >= 0; b--) {
+            bits.push((val >> b) & 1);
+          }
+        }
+
+        pushBits(0x4, 4); // Mode: Byte
+        pushBits(bytes.length, version < 10 ? 8 : 16);
+        for (var i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+
+        var maxBits = totalDataCodewords * 8;
+        var termLen = Math.min(4, maxBits - bits.length);
+        pushBits(0, termLen);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        var dataCW = [];
+        for (var k = 0; k < bits.length; k += 8) {
+          var v = 0;
+          for (var b = 0; b < 8; b++) v = (v << 1) | bits[k + b];
+          dataCW.push(v);
+        }
+        var padToggle = 0;
+        while (dataCW.length < totalDataCodewords) {
+          dataCW.push(padToggle === 0 ? 0xec : 0x11);
+          padToggle ^= 1;
+        }
+
+        // Split into RS blocks
+        var blocks = [];
+        var ecBlocks = [];
+        var offset = 0;
+        var bCount1 = rsInfo[0], bLen1 = rsInfo[1];
+        var bCount2 = rsInfo[2], bLen2 = rsInfo[3];
+
+        for (var g1 = 0; g1 < bCount1; g1++) {
+          var blk1 = dataCW.slice(offset, offset + bLen1);
+          offset += bLen1;
+          blocks.push(blk1);
+          ecBlocks.push(rsComputeEC(blk1, ecLen));
+        }
+        for (var g2 = 0; g2 < bCount2; g2++) {
+          var blk2 = dataCW.slice(offset, offset + bLen2);
+          offset += bLen2;
+          blocks.push(blk2);
+          ecBlocks.push(rsComputeEC(blk2, ecLen));
+        }
+
+        var interleaved = [];
+        var maxBlockLen = Math.max(bLen1, bLen2);
+        for (var c = 0; c < maxBlockLen; c++) {
+          for (var r = 0; r < blocks.length; r++) {
+            if (c < blocks[r].length) interleaved.push(blocks[r][c]);
+          }
+        }
+        for (var ce = 0; ce < ecLen; ce++) {
+          for (var re = 0; re < ecBlocks.length; re++) {
+            interleaved.push(ecBlocks[re][ce]);
+          }
+        }
+
+        var size = version * 4 + 17;
+        var mat = [];
+        var reserved = [];
+        for (var y = 0; y < size; y++) {
+          mat.push(new Array(size).fill(0));
+          reserved.push(new Array(size).fill(false));
+        }
+
+        function setMod(r, c, val, isRes) {
+          if (r < 0 || r >= size || c < 0 || c >= size) return;
+          mat[r][c] = val ? 1 : 0;
+          if (isRes) reserved[r][c] = true;
+        }
+
+        function placeFinder(r0, c0) {
+          for (var dr = -1; dr <= 7; dr++) {
+            for (var dc = -1; dc <= 7; dc++) {
+              var rr = r0 + dr, cc = c0 + dc;
+              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+              var inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              var dark = inBox && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+              setMod(rr, cc, dark ? 1 : 0, true);
+            }
+          }
+        }
+
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        // Timing patterns
+        for (var t = 8; t < size - 8; t++) {
+          var tv = (t % 2 === 0) ? 1 : 0;
+          setMod(6, t, tv, true);
+          setMod(t, 6, tv, true);
+        }
+
+        // Alignment patterns
+        var ap = ALIGN_POS[version];
+        for (var ai = 0; ai < ap.length; ai++) {
+          for (var aj = 0; aj < ap.length; aj++) {
+            var ar = ap[ai], ac = ap[aj];
+            if ((ar === 6 && ac === 6) || (ar === 6 && ac === size - 7) || (ar === size - 7 && ac === 6)) continue;
+            for (var dr = -2; dr <= 2; dr++) {
+              for (var dc = -2; dc <= 2; dc++) {
+                var adark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                setMod(ar + dr, ac + dc, adark ? 1 : 0, true);
+              }
+            }
+          }
+        }
+
+        // Dark module
+        setMod(4 * version + 9, 8, 1, true);
+
+        // Reserve format info areas
+        for (var f = 0; f < 9; f++) {
+          if (f !== 6) {
+            reserved[8][f] = true;
+            reserved[f][8] = true;
+          }
+        }
+        for (var f2 = 0; f2 < 8; f2++) {
+          reserved[8][size - 1 - f2] = true;
+          reserved[size - 1 - f2][8] = true;
+        }
+
+        // Version info (v >= 7)
+        if (version >= 7) {
+          var vInfo = calcVersionInfo(version);
+          for (var vi = 0; vi < 18; vi++) {
+            var vb = (vInfo >> vi) & 1;
+            var vr = Math.floor(vi / 3);
+            var vc = size - 11 + (vi % 3);
+            setMod(vr, vc, vb, true);
+            setMod(vc, vr, vb, true);
+          }
+        }
+
+        // Place data bits zig-zag
+        var bitIdx = 0;
+        var totalBits = interleaved.length * 8;
+        var dirUp = true;
+        for (var col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          for (var step = 0; step < size; step++) {
+            var row = dirUp ? (size - 1 - step) : step;
+            for (var dx = 0; dx < 2; dx++) {
+              var cc = col - dx;
+              if (!reserved[row][cc]) {
+                var bit = 0;
+                if (bitIdx < totalBits) {
+                  var byteVal = interleaved[bitIdx >> 3];
+                  bit = (byteVal >> (7 - (bitIdx & 7))) & 1;
+                  bitIdx++;
+                }
+                mat[row][cc] = bit;
+              }
+            }
+          }
+          dirUp = !dirUp;
+        }
+
+        // Choose best mask (0..7)
+        var bestMask = 0;
+        var bestScore = Infinity;
+        var bestMat = null;
+
+        for (var m = 0; m < 8; m++) {
+          var cand = applyMaskAndFormat(mat, reserved, size, m);
+          var sc = evalPenalty(cand, size);
+          if (sc < bestScore) {
+            bestScore = sc;
+            bestMask = m;
+            bestMat = cand;
+          }
+        }
+        return bestMat;
+      }
+
+      function calcVersionInfo(version) {
+        var d = version << 12;
+        var g = 0x1f25;
+        for (var i = 17; i >= 12; i--) {
+          if ((d >> i) & 1) d ^= g << (i - 12);
+        }
+        return (version << 12) | d;
+      }
+
+      function calcFormatInfo(mask) {
+        // EC Level L = 01
+        var data = (1 << 3) | mask;
+        var d = data << 10;
+        var g = 0x537;
+        for (var i = 14; i >= 10; i--) {
+          if ((d >> i) & 1) d ^= g << (i - 10);
+        }
+        return ((data << 10) | d) ^ 0x5412;
+      }
+
+      function maskFn(m, r, c) {
+        switch (m) {
+          case 0: return (r + c) % 2 === 0;
+          case 1: return r % 2 === 0;
+          case 2: return c % 3 === 0;
+          case 3: return (r + c) % 3 === 0;
+          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+          case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+          case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+        }
+        return false;
+      }
+
+      function applyMaskAndFormat(baseMat, reserved, size, mask) {
+        var out = [];
+        for (var r = 0; r < size; r++) {
+          var row = new Array(size);
+          for (var c = 0; c < size; c++) {
+            row[c] = reserved[r][c] ? baseMat[r][c] : (baseMat[r][c] ^ (maskFn(mask, r, c) ? 1 : 0));
+          }
+          out.push(row);
+        }
+
+        var fmt = calcFormatInfo(mask);
+        for (var i = 0; i < 15; i++) {
+          var bit = (fmt >> i) & 1;
+          if (i < 6) out[8][i] = bit;
+          else if (i < 8) out[8][i + 1] = bit;
+          else out[8][size - 15 + i] = bit;
+
+          if (i < 7) out[size - 1 - i][8] = bit;
+          else if (i === 7) out[8][8] = bit;
+          else if (i === 8) out[7][8] = bit;
+          else out[14 - i][8] = bit;
+        }
+        return out;
+      }
+
+      function evalPenalty(mat, size) {
+        var score = 0;
+        for (var r = 0; r < size; r++) {
+          var run = 1;
+          for (var c = 1; c < size; c++) {
+            if (mat[r][c] === mat[r][c - 1]) {
+              run++;
+              if (run === 5) score += 3;
+              else if (run > 5) score += 1;
+            } else {
+              run = 1;
+            }
+          }
+        }
+        for (var c2 = 0; c2 < size; c2++) {
+          var run2 = 1;
+          for (var r2 = 1; r2 < size; r2++) {
+            if (mat[r2][c2] === mat[r2 - 1][c2]) {
+              run2++;
+              if (run2 === 5) score += 3;
+              else if (run2 > 5) score += 1;
+            } else {
+              run2 = 1;
+            }
+          }
+        }
+        return score;
+      }
+
+      function drawQrToCanvas(matrix, canvas, targetPx) {
+        var n = matrix.length;
+        var quiet = 4;
+        var total = n + quiet * 2;
+        var scale = Math.max(3, Math.floor(targetPx / total));
+        var px = total * scale;
+        canvas.width = px;
+        canvas.height = px;
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, px, px);
+        ctx.fillStyle = '#000000';
+        for (var r = 0; r < n; r++) {
+          for (var c = 0; c < n; c++) {
+            if (matrix[r][c]) {
+              ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+            }
+          }
+        }
+      }
+
+      /* =========================================================
+         10. UTILIDADES E INICIALIZACIÓN
+         ========================================================= */
+      function showToast(id, msg, isWarn) {
+        var el = document.getElementById(id);
+        el.textContent = msg;
+        el.className = 'status-toast visible ' + (isWarn ? 'toast-warn' : 'toast-ok');
+        setTimeout(function () {
+          el.classList.remove('visible');
+        }, 5000);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/'/g, '&#39;');
+      }
+
+      function init() {
+        loadState();
+        applyCohortUI();
+        updateThresholdUI();
+        updateAutoSpeakBtn();
+        updateHealthRuleButton();
+        updateSpeechSupportHints();
+        renderEntriesList();
+
+        if (!state.cohortChosen) {
+          document.getElementById('cohortModal').classList.add('open');
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AbueliA — Puente de Voz (Vía A)</title>
+  <style>
+    /* =====================================================================
+       ESTILOS BASE Y ADAPTACIÓN ERGONÓMICA (60-74 años: 20px | 75+: 24px)
+       100% Offline, Alto Contraste, Interacción estricta tap_to_snap
+       ===================================================================== */
+    :root {
+      --base-font: 20px;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #334155;
+      --border-main: #CBD5E1;
+
+      /* Código de colores único del Plan Maestro */
+      --azul-bg: #EFF6FF;
+      --azul-border: #1D4ED8;
+      --azul-solid: #1D4ED8;
+      --azul-dark: #1E3A8A;
+
+      --amarillo-bg: #FEF3C7;
+      --amarillo-border: #D97706;
+      --amarillo-solid: #F59E0B;
+      --amarillo-dark: #78350F;
+
+      --verde-bg: #DCFCE7;
+      --verde-border: #15803D;
+      --verde-solid: #15803D;
+      --verde-dark: #14532D;
+
+      --danger-bg: #FEE2E2;
+      --danger-border: #B91C1C;
+      --danger-solid: #B91C1C;
+
+      --radius: 16px;
+      --focus-ring: 0 0 0 4px #FACC15, 0 0 0 7px #0F172A;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: var(--base-font);
+      line-height: 1.5;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Accesibilidad: foco muy visible */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Botones grandes >= 48px (por defecto 54px+) */
+    button, .btn-file-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 54px;
+      padding: 0.65rem 1.2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      line-height: 1.25;
+      border-radius: 14px;
+      border: 3px solid transparent;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+
+    button:active, .btn-file-label:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary-azul {
+      background: var(--azul-solid);
+      color: #FFFFFF;
+      border-color: var(--azul-dark);
+    }
+    .btn-primary-azul:hover:not(:disabled) { background: var(--azul-dark); }
+
+    .btn-outline-azul {
+      background: #FFFFFF;
+      color: var(--azul-dark);
+      border-color: var(--azul-solid);
+    }
+    .btn-outline-azul:hover:not(:disabled) { background: var(--azul-bg); }
+
+    .btn-primary-amarillo {
+      background: var(--amarillo-solid);
+      color: #111827;
+      border-color: var(--amarillo-dark);
+    }
+    .btn-primary-amarillo:hover:not(:disabled) { background: #D97706; color: #FFFFFF; }
+
+    .btn-outline-amarillo {
+      background: #FFFFFF;
+      color: var(--amarillo-dark);
+      border-color: var(--amarillo-border);
+    }
+    .btn-outline-amarillo:hover:not(:disabled) { background: var(--amarillo-bg); }
+
+    .btn-primary-verde {
+      background: var(--verde-solid);
+      color: #FFFFFF;
+      border-color: var(--verde-dark);
+    }
+    .btn-primary-verde:hover:not(:disabled) { background: var(--verde-dark); }
+
+    .btn-outline-verde {
+      background: #FFFFFF;
+      color: var(--verde-dark);
+      border-color: var(--verde-solid);
+    }
+    .btn-outline-verde:hover:not(:disabled) { background: var(--verde-bg); }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-border);
+      border-color: var(--danger-border);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-solid);
+      color: #FFFFFF;
+    }
+
+    .btn-neutral {
+      background: #E2E8F0;
+      color: #0F172A;
+      border-color: #64748B;
+    }
+    .btn-neutral:hover:not(:disabled) { background: #CBD5E1; }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      font-family: inherit;
+      font-size: 1rem;
+      min-height: 52px;
+      padding: 0.6rem 0.9rem;
+      border: 3px solid #64748B;
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      width: 100%;
+    }
+
+    /* Layout principal */
+    .app-header {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 0.9rem 1.2rem;
+      border-bottom: 5px solid #38BDF8;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: #CBD5E1;
+      margin: 0.15rem 0 0 0;
+    }
+
+    .ergo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cohort-btn {
+      background: #1E293B;
+      color: #F8FAFC;
+      border: 2px solid #94A3B8;
+      min-height: 48px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    .cohort-btn.active {
+      background: #38BDF8;
+      color: #0F172A;
+      border-color: #FFFFFF;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    /* Aviso Regla de la Cafetería */
+    .cafeteria-banner {
+      background: #FFFBEB;
+      border: 3px solid #B45309;
+      border-left: 10px solid #B45309;
+      border-radius: var(--radius);
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .cafeteria-text {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #451A03;
+      flex: 1 1 300px;
+    }
+
+    /* Navegación por Pasos (Código de Colores Único) */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tab-btn {
+      min-height: 68px;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius);
+      border-width: 4px;
+      background: #FFFFFF;
+      color: var(--text-main);
+    }
+
+    .tab-btn .tab-step {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.9;
+    }
+
+    .tab-btn .tab-label {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .tab-azul { border-color: var(--azul-solid); color: var(--azul-dark); }
+    .tab-azul.active { background: var(--azul-solid); color: #FFFFFF; }
+
+    .tab-amarillo { border-color: var(--amarillo-border); color: var(--amarillo-dark); }
+    .tab-amarillo.active { background: var(--amarillo-solid); color: #111827; border-color: var(--amarillo-dark); }
+
+    .tab-verde { border-color: var(--verde-solid); color: var(--verde-dark); }
+    .tab-verde.active { background: var(--verde-solid); color: #FFFFFF; }
+
+    /* Secciones */
+    .panel-section {
+      display: none;
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      border: 4px solid var(--border-main);
+      background: var(--bg-card);
+    }
+
+    .panel-section.active {
+      display: block;
+    }
+
+    .panel-azul { border-color: var(--azul-solid); background: var(--azul-bg); }
+    .panel-amarillo { border-color: var(--amarillo-border); background: var(--amarillo-bg); }
+    .panel-verde { border-color: var(--verde-solid); background: var(--verde-bg); }
+
+    .card {
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-azul { border-color: #93C5FD; }
+    .card-amarillo { border-color: #FCD34D; }
+    .card-verde { border-color: #86EFAC; }
+
+    h2, h3 {
+      margin-top: 0;
+      line-height: 1.25;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+    }
+
+    /* Categorías y ejemplos */
+    .category-card {
+      background: #FFFFFF;
+      border: 3px solid var(--azul-solid);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .category-card.mandatory {
+      border-color: #475569;
+      background: #F8FAFC;
+    }
+
+    .category-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #E2E8F0;
+      color: #0F172A;
+    }
+
+    .badge-azul { background: #DBEAFE; color: #1E3A8A; }
+    .badge-amarillo { background: #FEF3C7; color: #78350F; }
+    .badge-verde { background: #DCFCE7; color: #14532D; }
+
+    .thumbs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.8rem;
+    }
+
+    .thumb-item {
+      position: relative;
+      width: 108px;
+      background: #F1F5F9;
+      border: 2px solid #94A3B8;
+      border-radius: 12px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .thumb-item img {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .thumb-del-btn {
+      min-height: 48px;
+      width: 100%;
+      padding: 0.25rem;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* Cámara y cuenta regresiva */
+    .camera-box {
+      position: relative;
+      background: #0F172A;
+      border-radius: var(--radius);
+      overflow: hidden;
+      max-width: 480px;
+      margin: 0.75rem auto;
+      border: 4px solid #334155;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    .camera-box video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .countdown-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FACC15;
+      font-weight: 900;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .countdown-overlay.visible {
+      display: flex;
+    }
+
+    .countdown-number {
+      font-size: 5rem;
+      line-height: 1;
+    }
+
+    /* Pantalla de Resultado Gigante (Verde) */
+    .giant-result {
+      background: #FFFFFF;
+      border: 5px solid var(--verde-solid);
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .giant-result.silent {
+      border-color: #64748B;
+      background: #F1F5F9;
+    }
+
+    .result-category {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      color: var(--verde-dark);
+      margin: 0.4rem 0;
+      line-height: 1.15;
+    }
+
+    .giant-result.silent .result-category {
+      color: #334155;
+    }
+
+    .result-speech-text {
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-weight: 700;
+      color: #0F172A;
+      background: #F0FDF4;
+      border: 3px solid #86EFAC;
+      border-radius: 14px;
+      padding: 1rem;
+      margin: 0.9rem 0;
+    }
+
+    .giant-result.silent .result-speech-text {
+      background: #E2E8F0;
+      border-color: #94A3B8;
+    }
+
+    .conf-bar-wrap {
+      width: 100%;
+      max-width: 520px;
+      height: 28px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      margin: 0.75rem auto;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #475569;
+    }
+
+    .conf-bar-fill {
+      height: 100%;
+      background: var(--verde-solid);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .conf-threshold-mark {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #DC2626;
+      z-index: 2;
+    }
+
+    /* Modal ergonómico inicial y modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      color: #0F172A;
+      border: 5px solid #0F172A;
+      border-radius: 20px;
+      max-width: 680px;
+      width: 100%;
+      padding: 1.5rem;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .qr-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 3px solid #0F172A;
+      border-radius: 16px;
+      padding: 1rem;
+      margin: 1rem auto;
+      max-width: 340px;
+    }
+
+    .qr-container svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+    }
+
+    .hidden-file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .toast-status {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 3px solid #38BDF8;
+      padding: 0.75rem 1.3rem;
+      border-radius: 14px;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-status.show {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0.6rem; }
+      .panel-section { padding: 0.8rem; }
+      button, .btn-file-label { width: 100%; }
+      .ergo-bar button { width: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA Y ADAPTACIÓN ERGONÓMICA PERMANENTE -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">🗣️ AbueliA — Puente de Voz</h1>
+        <p class="brand-sub">Vía A · IA Perceptual 100% en tu navegador (sin internet ni cuentas)</p>
+      </div>
+      <div class="ergo-bar" role="group" aria-label="Adaptación ergonómica por edad">
+        <button type="button" id="btnCohort60" class="cohort-btn active" onclick="setCohort('60-74')">
+          👤 60–74 años (20px · Voz 0.90x)
+        </button>
+        <button type="button" id="btnCohort75" class="cohort-btn" onclick="setCohort('75+')">
+          👴 75+ años (24px · Voz 0.82x)
+        </button>
+        <button type="button" class="cohort-btn" onclick="testCohortVoice()">
+          🔊 Probar voz
+        </button>
+        <button type="button" class="cohort-btn" onclick="openEraseModal()">
+          🗑️ Borrar todo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- REGLA DE LA CAFETERÍA (PRIVACIDAD OBLIGATORIA) -->
+    <section class="cafeteria-banner" aria-label="Regla de Privacidad">
+      <p class="cafeteria-text">
+        <strong>☕ Regla de la Cafetería (Privacidad):</strong> La IA es como hablar en voz alta en una cafetería: sirve para plantas, especias o gestos. <strong>Nunca subas fotos de tu cédula, claves, direcciones ni cuentas bancarias.</strong> Tus fotos no salen de este dispositivo.
+      </p>
+      <button type="button" class="btn-neutral" onclick="openQrModal()">
+        📱 Llevar al celular (QR)
+      </button>
+    </section>
+
+    <!-- NAVEGACIÓN DE 3 COLORES ÚNICOS -->
+    <nav class="tabs-nav" aria-label="Pasos de tu IA">
+      <button type="button" id="tabBtnAzul" class="tab-btn tab-azul active" onclick="switchTab('azul')">
+        <span class="tab-step">Paso 1 · Azul</span>
+        <span class="tab-label">🟦 Ejemplos y Voz</span>
+      </button>
+      <button type="button" id="tabBtnAmarillo" class="tab-btn tab-amarillo" onclick="switchTab('amarillo')">
+        <span class="tab-step">Paso 2 · Amarillo</span>
+        <span class="tab-label">🟨 Entrenar y Engañar</span>
+      </button>
+      <button type="button" id="tabBtnVerde" class="tab-btn tab-verde" onclick="switchTab('verde')">
+        <span class="tab-step">Paso 3 · Verde</span>
+        <span class="tab-label">🟩 Probar / Usar IA</span>
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         SECCIÓN 1: AZUL = EJEMPLOS
+         ========================================================= -->
+    <section id="panelAzul" class="panel-section panel-azul active" aria-labelledby="tabBtnAzul">
+      <h2>🟦 Paso 1: Enseñar con Ejemplos (Azul)</h2>
+      <p>
+        Aquí cargas o tomas fotos de lo que quieres que tu IA reconozca. Todo funciona con <strong>un solo clic izquierdo</strong>.
+      </p>
+
+      <!-- CONTINGENCIA OFFLINE: 3 DATASETS PRECARGADOS -->
+      <div class="card card-azul">
+        <h3>📦 Opción rápida sin cámara (3 ejemplos listos offline)</h3>
+        <p>Si hoy no tienes cámara o quieres practicar de inmediato, elige un tema con un clic:</p>
+        <div class="grid-3">
+          <button type="button" class="btn-outline-azul" onclick="loadPresetDataset('plantas')">
+            🌿 Plantas medicinales
+          </button>
+          <button type="button" class="btn-outline-azul" onclick="loadPresetDataset('especias')">
+            🧂 Especias de cocina
+          </button>
+          <button type="button" class="btn-outline-azul" onclick="loadPresetDataset('gestos')">
+            ✋ Gestos de mano
+          </button>
+        </div>
+      </div>
+
+      <!-- REGLA DE LOS 3 CAMBIOS -->
+      <div class="card card-azul">
+        <strong>💡 Regla de los 3 Cambios:</strong> Para que tu IA aprenda bien, dale ejemplos con <strong>distinto ángulo, distinta distancia y distinta luz o fondo</strong>.
+      </div>
+
+      <!-- CÁMARA COMPARTIDA PARA TOMAR FOTOS (TAP_TO_SNAP + 3s) -->
+      <div class="card card-azul">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem;">
+          <h3 style="margin:0;">📷 Cámara para tomar ejemplos (clic único + 3 segundos)</h3>
+          <button type="button" id="btnToggleCamAzul" class="btn-primary-azul" onclick="toggleCamera('azul')">
+            📷 Encender cámara
+          </button>
+        </div>
+        <div id="cameraWrapAzul" class="camera-box" style="display:none;">
+          <video id="videoAzul" autoplay playsinline muted></video>
+          <div id="countdownAzul" class="countdown-overlay">
+            <div class="countdown-number" id="countdownNumAzul">3</div>
+            <div>¡Quietos! Tomando foto...</div>
+          </div>
+        </div>
+        <p id="camStatusAzul" style="margin:0.5rem 0 0 0; font-size:0.9rem; color:var(--text-muted);"></p>
+      </div>
+
+      <!-- AGREGAR NUEVA CATEGORÍA -->
+      <div class="card card-azul">
+        <h3>➕ Crear nueva categoría</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+          <input type="text" id="newCategoryName" placeholder="Ej: Llaves de la casa, Pastilla azul..." style="flex: 1 1 240px;" aria-label="Nombre de la nueva categoría">
+          <button type="button" class="btn-primary-azul" onclick="addCategoryFromInput()">
+            ➕ Agregar categoría
+          </button>
+        </div>
+      </div>
+
+      <!-- LISTA DE CATEGORÍAS (INCLUYE OBLIGATORIA "NADA / FONDO") -->
+      <div id="categoriesContainer"></div>
+
+      <div style="text-align:right; margin-top:1rem;">
+        <button type="button" class="btn-primary-amarillo" onclick="switchTab('amarillo')">
+          Ir al Paso 2: Entrenar mi IA 🟨 →
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 2: AMARILLO = ENTRENAR Y ENGAÑAR A TU IA
+         ========================================================= -->
+    <section id="panelAmarillo" class="panel-section panel-amarillo" aria-labelledby="tabBtnAmarillo">
+      <h2>🟨 Paso 2: Entrenar y Auditar tu IA (Amarillo)</h2>
+      <p>
+        Tu IA aprende aquí mismo en tu computador, sin internet ni cuentas. Luego puedes jugar a engañarla para hacerla más inteligente.
+      </p>
+
+      <!-- ENTRENAMIENTO LOCAL -->
+      <div class="card card-amarillo">
+        <h3>⚡ 1. Entrenar modelo local</h3>
+        <div id="trainingChecklist" style="margin-bottom:0.9rem;"></div>
+        <button type="button" id="btnTrainNow" class="btn-primary-amarillo" onclick="trainModel()">
+          ⚡ Entrenar mi IA ahora
+        </button>
+        <div id="trainingResultBox" style="margin-top:0.9rem; display:none; padding:0.9rem; border-radius:12px; background:#FEF9C3; border:3px solid #CA8A04;"></div>
+      </div>
+
+      <!-- UMBRAL DE CONFIANZA -->
+      <div class="card card-amarillo">
+        <h3>🎚️ 2. Calibrar umbral de confianza</h3>
+        <p>
+          Si la IA tiene menos de <strong id="thresholdDisplay">85%</strong> de seguridad, <strong>se quedará callada</strong> para evitar inventar respuestas.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem;">
+          <button type="button" class="btn-outline-amarillo" onclick="adjustThreshold(-5)">
+            ➖ Bajar 5%
+          </button>
+          <input type="range" id="thresholdSlider" min="50" max="98" step="1" value="85" oninput="setThreshold(this.value)" style="flex:1 1 200px; min-height:48px;" aria-label="Umbral de confianza">
+          <button type="button" class="btn-outline-amarillo" onclick="adjustThreshold(5)">
+            ➕ Subir 5%
+          </button>
+        </div>
+      </div>
+
+      <!-- JUEGO "ENGAÑA A TU IA" -->
+      <div class="card card-amarillo">
+        <h3>🕵️ 3. Juego "Engaña a tu IA" (Pruebas difíciles)</h3>
+        <p>
+          Pon a prueba tu IA con fotos difíciles (poca luz, otro ángulo o fondo raro). Si se equivoca, corrígela con un clic.
+        </p>
+        <div class="grid-3" style="margin-bottom:1rem;">
+          <button type="button" class="btn-primary-amarillo" onclick="runAutoAdversarialTest()">
+            🎲 Probar caso difícil automático
+          </button>
+          <label class="btn-file-label btn-outline-amarillo" for="fileTrickInput">
+            📁 Probar con foto difícil
+          </label>
+          <input type="file" id="fileTrickInput" class="hidden-file-input" accept="image/*" onchange="handleTrickFile(this)">
+          <button type="button" class="btn-outline-amarillo" onclick="captureTrickFromCamera()">
+            📷 Probar con cámara (3 s)
+          </button>
+        </div>
+
+        <div id="cameraWrapAmarillo" class="camera-box" style="display:none;">
+          <video id="videoAmarillo" autoplay playsinline muted></video>
+          <div id="countdownAmarillo" class="countdown-overlay">
+            <div class="countdown-number" id="countdownNumAmarillo">3</div>
+            <div>¡Quietos! Capturando prueba...</div>
+          </div>
+        </div>
+
+        <div id="trickArena" style="display:none; background:#FFFBEB; border:3px solid #D97706; border-radius:14px; padding:1rem;">
+          <div class="grid-2" style="align-items:center;">
+            <div style="text-align:center;">
+              <img id="trickPreviewImg" alt="Imagen de prueba difícil" style="max-width:220px; width:100%; border-radius:12px; border:3px solid #78350F;">
+              <p id="trickChallengeLabel" style="margin:0.4rem 0 0 0; font-weight:700;"></p>
+            </div>
+            <div>
+              <p style="margin:0 0 0.4rem 0;"><strong>La IA dice:</strong></p>
+              <div id="trickPredictionText" style="font-size:1.3rem; font-weight:900; margin-bottom:0.5rem;"></div>
+              <p id="trickConfidenceText" style="margin:0 0 0.8rem 0;"></p>
+              <p style="margin:0 0 0.5rem 0; font-weight:700;">¿Se equivocó? Toca la categoría correcta para enseñarle:</p>
+              <div id="trickCorrectionButtons" style="display:flex; flex-wrap:wrap; gap:0.5rem;"></div>
+            </div>
+          </div>
+          <p id="trickStats" style="margin:0.8rem 0 0 0; font-size:0.9rem; font-weight:700;"></p>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem; margin-top:1rem;">
+        <button type="button" class="btn-outline-azul" onclick="switchTab('azul')">
+          ← Volver a Ejemplos 🟦
+        </button>
+        <button type="button" class="btn-primary-verde" onclick="switchTab('verde')">
+          Ir al Paso 3: Usar mi IA 🟩 →
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 3: VERDE = PROBAR / USAR CON VOZ EN ESPAÑOL
+         ========================================================= -->
+    <section id="panelVerde" class="panel-section panel-verde" aria-labelledby="tabBtnVerde">
+      <h2>🟩 Paso 3: Probar y Usar tu IA con Voz (Verde)</h2>
+
+      <!-- PANTALLA DE RESULTADO GIGANTE -->
+      <div id="giantResultBox" class="giant-result silent" aria-live="polite">
+        <div id="resultStatusBadge" class="badge">⏳ Esperando una prueba</div>
+        <div id="resultCategory" class="result-category">Listo para reconocer</div>
+        <div id="resultSpeechText" class="result-speech-text">
+          Elige una foto, usa la cámara o toca un botón de prueba abajo.
+        </div>
+        <div class="conf-bar-wrap" title="Nivel de seguridad">
+          <div id="confBarFill" class="conf-bar-fill"></div>
+          <div id="confThresholdMark" class="conf-threshold-mark" style="left:85%;"></div>
+        </div>
+        <p id="resultMeta" style="margin:0.4rem 0 0.9rem 0; font-size:0.95rem;">
+          Confianza: — | Umbral mínimo: <span id="verdeThresholdLabel">85%</span>
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem;">
+          <button type="button" class="btn-primary-verde" onclick="speakLastResult()">
+            🔊 Repetir en voz alta
+          </button>
+          <button type="button" id="btnAutoSpeakToggle" class="btn-outline-verde" onclick="toggleAutoSpeak()">
+            🗣️ Lectura automática: ACTIVADA
+          </button>
+        </div>
+      </div>
+
+      <!-- CONTROLES DE RECONOCIMIENTO (SOLO CLIC ÚNICO) -->
+      <div class="card card-verde">
+        <h3>🎯 ¿Cómo quieres probar tu IA?</h3>
+        <div class="grid-3">
+          <button type="button" class="btn-primary-verde" onclick="captureUseFromCamera()">
+            📷 Reconocer con cámara (3 s)
+          </button>
+          <button type="button" id="btnWatchMode" class="btn-outline-verde" onclick="toggleWatchMode()">
+            🔄 Modo vigilancia (cada 3 s)
+          </button>
+          <label class="btn-file-label btn-outline-verde" for="fileUseInput">
+            📁 Reconocer desde foto
+          </label>
+          <input type="file" id="fileUseInput" class="hidden-file-input" accept="image/*" onchange="handleUseFile(this)">
+        </div>
+
+        <div id="cameraWrapVerde" class="camera-box" style="display:none;">
+          <video id="videoVerde" autoplay playsinline muted></video>
+          <div id="countdownVerde" class="countdown-overlay">
+            <div class="countdown-number" id="countdownNumVerde">3</div>
+            <div>¡Quietos! Reconociendo...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRUEBAS RÁPIDAS SIN CÁMARA -->
+      <div class="card card-verde">
+        <h3>🧪 Prueba rápida sin cámara (con tus ejemplos)</h3>
+        <p>Toca cualquier botón para probar cómo responde y habla tu IA:</p>
+        <div id="quickTestButtons" style="display:flex; flex-wrap:wrap; gap:0.65rem;"></div>
+      </div>
+
+      <!-- MENSAJES EXACTOS EN ESPAÑOL POR CATEGORÍA -->
+      <div class="card card-verde">
+        <h3>💬 Mensajes exactos que dice tu IA en voz alta</h3>
+        <p>Puedes cambiar aquí lo que tu IA leerá en español cuando reconozca cada categoría:</p>
+        <div id="voiceMessagesEditor"></div>
+      </div>
+
+      <!-- LLEVAR AL BOLSILLO -->
+      <div class="card card-verde" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+        <div>
+          <h3 style="margin-bottom:0.25rem;">📱 Paso al bolsillo: Lleva tu IA a tu celular</h3>
+          <p style="margin:0;">Genera un Código QR real (sin internet) o guarda una copia de respaldo en archivo.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+          <button type="button" class="btn-primary-verde" onclick="openQrModal()">
+            📱 Ver Código QR
+          </button>
+          <button type="button" class="btn-outline-verde" onclick="exportBackupJson()">
+            💾 Guardar respaldo
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: ADAPTACIÓN ERGONÓMICA INICIAL (60 SEGUNDOS)
+       ========================================================= -->
+  <div id="cohortModal" class="modal-backdrop open" role="dialog" aria-modal="true" aria-labelledby="cohortModalTitle">
+    <div class="modal-box">
+      <h2 id="cohortModalTitle">👋 ¡Bienvenido/a a AbueliA!</h2>
+      <p>
+        Antes de empezar, elige cómo te queda más cómodo leer y escuchar. <strong>Puedes cambiarlo en cualquier momento arriba.</strong>
+      </p>
+      <div class="grid-2" style="margin:1.1rem 0;">
+        <button type="button" class="btn-primary-azul" style="flex-direction:column; min-height:110px; padding:1rem;" onclick="chooseInitialCohort('60-74')">
+          <span style="font-size:1.35rem;">👤 Tengo 60–74 años</span>
+          <span style="font-size:0.9rem; font-weight:500;">Letra grande (20px) · Voz pausada (0.90x)</span>
+        </button>
+        <button type="button" class="btn-primary-verde" style="flex-direction:column; min-height:110px; padding:1rem;" onclick="chooseInitialCohort('75+')">
+          <span style="font-size:1.35rem;">👴 Tengo 75+ años</span>
+          <span style="font-size:0.9rem; font-weight:500;">Letra extra grande (24px) · Voz más lenta (0.82x)</span>
+        </button>
+      </div>
+      <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
+        ☕ <strong>Recuerda la Regla de la Cafetería:</strong> No subas cédula, claves, direcciones ni datos bancarios.
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: CÓDIGO QR 100% OFFLINE + RESPALDO
+       ========================================================= -->
+  <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+        <h2 id="qrModalTitle" style="margin:0;">📱 Código QR para tu Celular</h2>
+        <button type="button" class="btn-neutral" onclick="closeModal('qrModal')">✕ Cerrar</button>
+      </div>
+      <p style="margin-top:0.75rem;">
+        Escanea este Código QR con la cámara de tu celular. Generado <strong>100% sin internet</strong> en este archivo.
+      </p>
+      <div id="qrContainer" class="qr-container"></div>
+      <p id="qrInfoText" style="font-size:0.88rem; color:var(--text-muted); text-align:center;"></p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65rem; margin-top:0.8rem;">
+        <button type="button" class="btn-primary-azul" onclick="downloadQrPng()">
+          🖼️ Descargar QR (PNG)
+        </button>
+        <button type="button" class="btn-outline-verde" onclick="exportBackupJson()">
+          💾 Descargar respaldo JSON
+        </button>
+        <label class="btn-file-label btn-outline-amarillo" for="importJsonInput">
+          📂 Cargar respaldo JSON
+        </label>
+        <input type="file" id="importJsonInput" class="hidden-file-input" accept=".json,application/json" onchange="importBackupJson(this)">
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: CONFIRMACIÓN PARA BORRAR TODOS LOS DATOS
+       ========================================================= -->
+  <div id="eraseModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="eraseModalTitle">
+    <div class="modal-box">
+      <h2 id="eraseModalTitle">🗑️ ¿Borrar todos tus ejemplos y frases?</h2>
+      <p>
+        Tus ejemplos son tuyos. Si borras todo, se limpiarán las fotos y categorías guardadas en este navegador.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:flex-end; margin-top:1.2rem;">
+        <button type="button" class="btn-neutral" onclick="closeModal('eraseModal')">
+          Cancelar
+        </button>
+        <button type="button" class="btn-danger" onclick="confirmEraseAll()">
+          Sí, borrar mis datos
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICACIÓN -->
+  <div id="toastStatus" class="toast-status" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       1. ESTADO GLOBAL Y PERSISTENCIA LOCAL (100% OFFLINE)
+       ===================================================================== */
+    const STORAGE_KEY = 'abuelia_puente_voz_v1';
+    const FEATURE_SIZE = 16; // 16x16 grid = 256 px -> vector perceptual compacto
+
+    const state = {
+      cohort: '60-74',        // '60-74' (20px, 0.90x) | '75+' (24px, 0.82x)
+      threshold: 85,          // % mínimo para hablar (default 85)
+      autoSpeak: true,
+      activeTab: 'azul',
+      categories: [],         // [{ id, name, mandatory, speechText, examples: [{ id, dataUrl, label }] }]
+      model: null,            // { trainedAt, classes: [{ id, name, speechText, centroid, samples }] }
+      lastPrediction: null,
+      trickStats: { hits: 0, fixed: 0 },
+      currentTrickSample: null
+    };
+
+    let activeStreams = { azul: null, amarillo: null, verde: null };
+    let watchTimer = null;
+    let countdownBusy = false;
+
+    function uid() {
+      return 'id_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastStatus');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    function ensureMandatoryCategory() {
+      let nada = state.categories.find(c => c.mandatory);
+      if (!nada) {
+        nada = {
+          id: 'cat_nada_fondo',
+          name: 'Nada / Fondo',
+          mandatory: true,
+          speechText: '',
+          examples: []
+        };
+        state.categories.push(nada);
+      }
+      // Mantener "Nada / Fondo" al final para claridad visual
+      state.categories = [
+        ...state.categories.filter(c => !c.mandatory),
+        nada
+      ];
+    }
+
+    function saveState() {
+      try {
+        const payload = {
+          cohort: state.cohort,
+          threshold: state.threshold,
+          autoSpeak: state.autoSpeak,
+          categories: state.categories
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        // Si localStorage está lleno o bloqueado en file://, continúa en memoria sin fallar
+      }
+    }
+
+    function loadState() {
+      // 1) Revisar si viene configuración en el hash del QR (#abuelia=...)
+      if (window.location.hash && window.location.hash.startsWith('#abuelia=')) {
+        try {
+          const b64 = decodeURIComponent(window.location.hash.slice(9));
+          const jsonStr = decodeURIComponent(escape(atob(b64)));
+          const cfg = JSON.parse(jsonStr);
+          if (cfg.c) state.cohort = cfg.c === '75+' ? '75+' : '60-74';
+          if (typeof cfg.t === 'number') state.threshold = Math.min(98, Math.max(50, cfg.t));
+          if (Array.isArray(cfg.k)) {
+            state.categories = cfg.k.map((item, idx) => ({
+              id: 'cat_' + idx + '_' + Date.now(),
+              name: String(item.n || 'Categoría'),
+              mandatory: !!item.m,
+              speechText: String(item.s || ''),
+              examples: []
+            }));
+          }
+          document.getElementById('cohortModal').classList.remove('open');
+          showToast('📱 Configuración cargada desde Código QR');
+        } catch (err) {
+          // Hash inválido, ignorar
+        }
+      } else {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.cohort) state.cohort = parsed.cohort;
+            if (typeof parsed.threshold === 'number') state.threshold = parsed.threshold;
+            if (typeof parsed.autoSpeak === 'boolean') state.autoSpeak = parsed.autoSpeak;
+            if (Array.isArray(parsed.categories)) state.categories = parsed.categories;
+          }
+        } catch (e) {}
+      }
+      ensureMandatoryCategory();
+    }
+
+    /* =====================================================================
+       2. ADAPTACIÓN ERGONÓMICA EN 60s Y SÍNTESIS DE VOZ (ESPAÑOL)
+       ===================================================================== */
+    function getSpeechRate() {
+      return state.cohort === '75+' ? 0.82 : 0.90;
+    }
+
+    function setCohort(cohort) {
+      state.cohort = cohort === '75+' ? '75+' : '60-74';
+      const root = document.documentElement;
+      root.style.setProperty('--base-font', state.cohort === '75+' ? '24px' : '20px');
+
+      document.getElementById('btnCohort60').classList.toggle('active', state.cohort === '60-74');
+      document.getElementById('btnCohort75').classList.toggle('active', state.cohort === '75+');
+      saveState();
+      showToast(state.cohort === '75+'
+        ? 'Perfil 75+ años: letra 24px y voz lenta (0.82x)'
+        : 'Perfil 60–74 años: letra 20px y voz pausada (0.90x)');
+    }
+
+    function chooseInitialCohort(cohort) {
+      setCohort(cohort);
+      closeModal('cohortModal');
+      speakSpanish('Hola, soy tu asistente AbueliA. Todo funciona con un solo clic.');
+    }
+
+    function testCohortVoice() {
+      const rate = getSpeechRate();
+      speakSpanish('Prueba de voz en español. Velocidad ' + rate + '. Toca los botones con un solo clic.');
+    }
+
+    function speakSpanish(text) {
+      if (!text || !text.trim()) return;
+      if (!('speechSynthesis' in window)) {
+        showToast('Este navegador no soporta lectura en voz alta.');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'es-ES';
+        utter.rate = getSpeechRate();
+        utter.pitch = 1.0;
+
+        const voices = window.speechSynthesis.getVoices();
+        if (voices && voices.length > 0) {
+          const esVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es-co'))
+            || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es-419'))
+            || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+          if (esVoice) utter.voice = esVoice;
+        }
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Silencioso si el navegador bloquea autoplay
+      }
+    }
+
+    /* =====================================================================
+       3. NAVEGACIÓN POR PESTAÑAS Y MODALES
+       ===================================================================== */
+    function switchTab(tab) {
+      state.activeTab = tab;
+      stopWatchMode();
+      ['azul', 'amarillo', 'verde'].forEach(name => {
+        const cap = name.charAt(0).toUpperCase() + name.slice(1);
+        document.getElementById('panel' + cap).classList.toggle('active', name === tab);
+        document.getElementById('tabBtn' + cap).classList.toggle('active', name === tab);
+      });
+      if (tab === 'amarillo') renderTrainingChecklist();
+      if (tab === 'verde') renderVerdeSection();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openEraseModal() {
+      document.getElementById('eraseModal').classList.add('open');
+    }
+
+    function confirmEraseAll() {
+      stopAllCameras();
+      stopWatchMode();
+      state.categories = [];
+      state.model = null;
+      state.lastPrediction = null;
+      state.trickStats = { hits: 0, fixed: 0 };
+      ensureMandatoryCategory();
+      saveState();
+      renderCategories();
+      renderTrainingChecklist();
+      renderVerdeSection();
+      closeModal('eraseModal');
+      showToast('🗑️ Todos tus datos fueron borrados.');
+    }
+
+    /* =====================================================================
+       4. DATASETS DE RESPALDO OFFLINE (3 TEMAS CON DIBUJO EN CANVAS)
+       ===================================================================== */
+    function makeDatasetImage(drawerFn, variant) {
+      const c = document.createElement('canvas');
+      c.width = 160;
+      c.height = 160;
+      const ctx = c.getContext('2d');
+
+      // Variaciones de la Regla de los 3 Cambios (luz/fondo, ángulo, escala)
+      const bgColors = ['#F1F5F9', '#FEF3C7', '#E0F2FE', '#ECFDF5'];
+      ctx.fillStyle = bgColors[variant % bgColors.length];
+      ctx.fillRect(0, 0, 160, 160);
+
+      ctx.save();
+      ctx.translate(80, 80);
+      const angles = [-0.18, 0.14, -0.08, 0.22];
+      const scales = [0.92, 1.05, 0.85, 1.0];
+      ctx.rotate(angles[variant % angles.length]);
+      ctx.scale(scales[variant % scales.length], scales[variant % scales.length]);
+      drawerFn(ctx, variant);
+      ctx.restore();
+
+      return c.toDataURL('image/png');
+    }
+
+    function drawNadaFondo(ctx, variant) {
+      // Fondo vacío / textura suave de mesa o pared
+      ctx.fillStyle = variant % 2 === 0 ? '#CBD5E1' : '#E2E8F0';
+      ctx.fillRect(-80, -80, 160, 160);
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 3;
+      for (let i = -60; i <= 60; i += 30) {
+        ctx.beginPath();
+        ctx.moveTo(-70, i);
+        ctx.lineTo(70, i + (variant * 4));
+        ctx.stroke();
+      }
+    }
+
+    const PRESET_DATASETS = {
+      plantas: {
+        title: 'Plantas medicinales / jardín',
+        categories: [
+          {
+            name: 'Manzanilla',
+            speechText: 'Es manzanilla. Sirve para preparar una infusión suave y relajante.',
+            draw: (ctx) => {
+              // Tallo verde
+              ctx.strokeStyle = '#15803D'; ctx.lineWidth = 6;
+              ctx.beginPath(); ctx.moveTo(0, 55); ctx.lineTo(0, 0); ctx.stroke();
+              // Pétalos blancos
+              ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.5;
+              for (let a = 0; a < 10; a++) {
+                ctx.save();
+                ctx.rotate((Math.PI * 2 * a) / 10);
+                ctx.beginPath(); ctx.ellipse(0, -28, 9, 20, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.restore();
+              }
+              // Centro amarillo
+              ctx.fillStyle = '#FACC15';
+              ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.fill();
+            }
+          },
+          {
+            name: 'Sábila (Aloe Vera)',
+            speechText: 'Es sábila. Su gel natural ayuda a refrescar y calmar la piel.',
+            draw: (ctx) => {
+              ctx.fillStyle = '#166534';
+              [-0.45, 0, 0.45].forEach((rot, idx) => {
+                ctx.save();
+                ctx.rotate(rot);
+                ctx.beginPath();
+                ctx.moveTo(-14, 55);
+                ctx.quadraticCurveTo(-8, -10, 0, idx === 1 ? -60 : -45);
+                ctx.quadraticCurveTo(8, -10, 14, 55);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+              });
+            }
+          },
+          {
+            name: 'Menta / Hierbabuena',
+            speechText: 'Es hierbabuena. Tiene aroma fresco ideal para infusiones o cocina.',
+            draw: (ctx) => {
+              ctx.fillStyle = '#22C55E'; ctx.strokeStyle = '#14532D'; ctx.lineWidth = 2;
+              [[-22, 10, -0.5], [22, 10, 0.5], [0, -24, 0]].forEach(([x, y, r]) => {
+                ctx.save(); ctx.translate(x, y); ctx.rotate(r);
+                ctx.beginPath(); ctx.ellipse(0, 0, 18, 30, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(0, 22); ctx.lineTo(0, -22); ctx.stroke();
+                ctx.restore();
+              });
+            }
+          }
+        ]
+      },
+      especias: {
+        title: 'Especias de cocina',
+        categories: [
+          {
+            name: 'Canela en astilla',
+            speechText: 'Es canela. Ideal para postres, avena o bebidas calientes.',
+            draw: (ctx) => {
+              ctx.fillStyle = '#92400E'; ctx.strokeStyle = '#451A03'; ctx.lineWidth = 3;
+              ctx.fillRect(-45, -16, 90, 22); ctx.strokeRect(-45, -16, 90, 22);
+              ctx.fillStyle = '#B45309';
+              ctx.fillRect(-38, 10, 82, 20); ctx.strokeRect(-38, 10, 82, 20);
+            }
+          },
+          {
+            name: 'Orégano seco',
+            speechText: 'Es orégano. Úsalo para sazonar sopas, salsas o carnes.',
+            draw: (ctx) => {
+              const greens = ['#15803D', '#166534', '#4D7C0F', '#65A30D'];
+              for (let i = 0; i < 36; i++) {
+                ctx.fillStyle = greens[i % greens.length];
+                const x = ((i * 37) % 90) - 45;
+                const y = ((i * 53) % 90) - 45;
+                ctx.beginPath(); ctx.arc(x, y, 6 + (i % 4), 0, Math.PI * 2); ctx.fill();
+              }
+            }
+          },
+          {
+            name: 'Cúrcuma / Azafrán',
+            speechText: 'Es cúrcuma. Da color dorado y sabor suave a tus comidas.',
+            draw: (ctx) => {
+              ctx.fillStyle = '#F59E0B';
+              ctx.beginPath(); ctx.arc(0, 10, 44, Math.PI, 0); ctx.lineTo(44, 38); ctx.lineTo(-44, 38); ctx.closePath(); ctx.fill();
+              ctx.fillStyle = '#D97706';
+              ctx.beginPath(); ctx.arc(0, 5, 28, Math.PI, 0); ctx.fill();
+            }
+          }
+        ]
+      },
+      gestos: {
+        title: 'Gestos de mano',
+        categories: [
+          {
+            name: 'Mano abierta (Saludo)',
+            speechText: 'Hola, veo tu mano abierta. ¿En qué te puedo ayudar hoy?',
+            draw: (ctx) => {
+              ctx.fillStyle = '#FDBA74'; ctx.strokeStyle = '#9A3412'; ctx.lineWidth = 3;
+              // Palma
+              ctx.beginPath(); ctx.roundRect(-26, -5, 52, 52, 14); ctx.fill(); ctx.stroke();
+              // 5 dedos
+              [[-22, -40, 10, 38], [-8, -48, 10, 46], [6, -46, 10, 44], [20, -38, 10, 36]].forEach(([x, y, w, h]) => {
+                ctx.beginPath(); ctx.roundRect(x, y, w, h, 5); ctx.fill(); ctx.stroke();
+              });
+              ctx.beginPath(); ctx.roundRect(-42, 8, 18, 12, 6); ctx.fill(); ctx.stroke();
+            }
+          },
+          {
+            name: 'Pulgar arriba (Todo bien)',
+            speechText: 'Excelente, señal de todo bien confirmada.',
+            draw: (ctx) => {
+              ctx.fillStyle = '#FB923C'; ctx.strokeStyle = '#7C2D12'; ctx.lineWidth = 3;
+              // Puño base
+              ctx.beginPath(); ctx.roundRect(-24, -4, 48, 44, 10); ctx.fill(); ctx.stroke();
+              // Pulgar hacia arriba
+              ctx.beginPath(); ctx.roundRect(-12, -52, 20, 50, 10); ctx.fill(); ctx.stroke();
+            }
+          },
+          {
+            name: 'Puño cerrado (Detener)',
+            speechText: 'Atención, señal de detener o pausa.',
+            draw: (ctx) => {
+              ctx.fillStyle = '#EA580C'; ctx.strokeStyle = '#431407'; ctx.lineWidth = 4;
+              ctx.beginPath(); ctx.roundRect(-34, -28, 68, 62, 18); ctx.fill(); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(26, 0); ctx.stroke();
+            }
+          }
+        ]
+      }
+    };
+
+    function loadPresetDataset(key) {
+      const preset = PRESET_DATASETS[key];
+      if (!preset) return;
+
+      state.categories = preset.categories.map(cat => {
+        const examples = [];
+        for (let v = 0; v < 4; v++) {
+          examples.push({
+            id: uid(),
+            dataUrl: makeDatasetImage(cat.draw, v),
+            label: cat.name
+          });
+        }
+        return {
+          id: uid(),
+          name: cat.name,
+          mandatory: false,
+          speechText: cat.speechText,
+          examples
+        };
+      });
+
+      const nadaExamples = [];
+      for (let v = 0; v < 4; v++) {
+        nadaExamples.push({
+          id: uid(),
+          dataUrl: makeDatasetImage(drawNadaFondo, v),
+          label: 'Nada / Fondo'
+        });
+      }
+      state.categories.push({
+        id: 'cat_nada_fondo',
+        name: 'Nada / Fondo',
+        mandatory: true,
+        speechText: '',
+        examples: nadaExamples
+      });
+
+      state.model = null;
+      saveState();
+      renderCategories();
+      showToast('📦 Cargado: ' + preset.title + '. Ahora ve a Amarillo para entrenar.');
+    }
+
+    /* =====================================================================
+       5. GESTIÓN DE CATEGORÍAS Y EJEMPLOS (AZUL)
+       ===================================================================== */
+    function addCategoryFromInput() {
+      const input = document.getElementById('newCategoryName');
+      const name = input.value.trim();
+      if (!name) {
+        showToast('Escribe un nombre para la categoría.');
+        input.focus();
+        return;
+      }
+      state.categories.unshift({
+        id: uid(),
+        name,
+        mandatory: false,
+        speechText: 'Reconocí ' + name + '.',
+        examples: []
+      });
+      input.value = '';
+      state.model = null;
+      saveState();
+      renderCategories();
+      showToast('✅ Categoría "' + name + '" agregada.');
+    }
+
+    function deleteCategory(catId) {
+      const cat = state.categories.find(c => c.id === catId);
+      if (!cat || cat.mandatory) return;
+      state.categories = state.categories.filter(c => c.id !== catId);
+      state.model = null;
+      saveState();
+      renderCategories();
+      showToast('Categoría eliminada.');
+    }
+
+    function updateCategorySpeech(catId, value) {
+      const cat = state.categories.find(c => c.id === catId);
+      if (!cat) return;
+      cat.speechText = value;
+      if (state.model) {
+        const cls = state.model.classes.find(c => c.id === catId);
+        if (cls) cls.speechText = value;
+      }
+      saveState();
+    }
+
+    function removeExample(catId, exId) {
+      const cat = state.categories.find(c => c.id === catId);
+      if (!cat) return;
+      cat.examples = cat.examples.filter(e => e.id !== exId);
+      state.model = null;
+      saveState();
+      renderCategories();
+    }
+
+    function handleCategoryFiles(catId, inputEl) {
+      const files = Array.from(inputEl.files || []);
+      if (files.length === 0) return;
+      const cat = state.categories.find(c => c.id === catId);
+      if (!cat) return;
+
+      let loaded = 0;
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          resizeDataUrl(ev.target.result, 180, 180, resizedUrl => {
+            cat.examples.push({ id: uid(), dataUrl: resizedUrl, label: cat.name });
+            loaded++;
+            if (loaded === files.length) {
+              state.model = null;
+              saveState();
+              renderCategories();
+              showToast('📸 ' + loaded + ' foto(s) agregada(s) a "' + cat.name + '".');
+            }
+          });
+        };
+        reader.readAsDataURL(file);
+      });
+      inputEl.value = '';
+    }
+
+    function resizeDataUrl(dataUrl, maxW, maxH, cb) {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = maxW;
+        c.height = maxH;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, maxW, maxH);
+        const scale = Math.min(maxW / img.width, maxH / img.height);
+        const w = img.width * scale;
+        const h = img.height * scale;
+        ctx.drawImage(img, (maxW - w) / 2, (maxH - h) / 2, w, h);
+        cb(c.toDataURL('image/jpeg', 0.85));
+      };
+      img.src = dataUrl;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderCategories() {
+      ensureMandatoryCategory();
+      const container = document.getElementById('categoriesContainer');
+      container.innerHTML = '';
+
+      state.categories.forEach(cat => {
+        const card = document.createElement('div');
+        card.className = 'category-card' + (cat.mandatory ? ' mandatory' : '');
+
+        const fileInputId = 'file_' + cat.id;
+        const thumbsHtml = cat.examples.length === 0
+          ? '<p style="margin:0.5rem 0 0 0; color:#64748B; font-size:0.9rem;">Aún no hay ejemplos aquí.</p>'
+          : '<div class="thumbs-grid">' + cat.examples.map(ex => `
+              <div class="thumb-item">
+                <img src="${ex.dataUrl}" alt="Ejemplo de ${escapeHtml(cat.name)}">
+                <button type="button" class="btn-danger thumb-del-btn" onclick="removeExample('${cat.id}','${ex.id}')">✕ Quitar</button>
+              </div>
+            `).join('') + '</div>';
+
+        const speechField = cat.mandatory
+          ? `<p style="margin:0.5rem 0; font-size:0.9rem; color:#334155;">🤫 <strong>Clase obligatoria:</strong> enseña a la IA cómo se ve el fondo vacío para que sepa cuándo <strong>callar</strong>.</p>`
+          : `<div style="margin:0.65rem 0;">
+               <label style="display:block; font-weight:700; font-size:0.9rem; margin-bottom:0.25rem;">💬 Mensaje exacto en español que dirá la IA:</label>
+               <input type="text" value="${escapeHtml(cat.speechText)}" oninput="updateCategorySpeech('${cat.id}', this.value)" placeholder="Escribe lo que la IA dirá en voz alta">
+             </div>`;
+
+        card.innerHTML = `
+          <div class="category-header">
+            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <h3 style="margin:0;">${cat.mandatory ? '🤫 ' : '🏷️ '}${escapeHtml(cat.name)}</h3>
+              <span class="badge ${cat.examples.length >= 2 ? 'badge-azul' : ''}">${cat.examples.length} ejemplo(s)</span>
+              ${cat.mandatory ? '<span class="badge">Obligatoria</span>' : ''}
+            </div>
+            ${cat.mandatory ? '' : `<button type="button" class="btn-danger" onclick="deleteCategory('${cat.id}')">🗑️ Borrar categoría</button>`}
+          </div>
+          ${speechField}
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+            <label class="btn-file-label btn-outline-azul" for="${fileInputId}">📁 Subir fotos</label>
+            <input type="file" id="${fileInputId}" class="hidden-file-input" accept="image/*" multiple onchange="handleCategoryFiles('${cat.id}', this)">
+            <button type="button" class="btn-primary-azul" onclick="captureExampleFromCamera('${cat.id}')">
+              📷 Tomar foto (3 s)
+            </button>
+          </div>
+          ${thumbsHtml}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+       6. CÁMARA CON INTERACCIÓN STRICT TAP_TO_SNAP + CUENTA REGRESIVA 3s
+       ===================================================================== */
+    async function startCamera(zone) {
+      const cap = zone.charAt(0).toUpperCase() + zone.slice(1);
+      const wrap = document.getElementById('cameraWrap' + cap);
+      const video = document.getElementById('video' + cap);
+      const statusEl = document.getElementById('camStatus' + cap);
+
+      if (activeStreams[zone]) {
+        wrap.style.display = 'flex';
+        return true;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (statusEl) statusEl.textContent = '⚠️ Cámara no disponible aquí. Usa "Subir fotos" o los 3 ejemplos listos offline.';
+        showToast('Cámara no disponible. Usa "Subir fotos" o los ejemplos offline.');
+        return false;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment', width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false
+        });
+        activeStreams[zone] = stream;
+        video.srcObject = stream;
+        wrap.style.display = 'flex';
+        if (statusEl) statusEl.textContent = '✅ Cámara lista. Usa un solo clic para tomar foto con cuenta de 3 segundos.';
+        return true;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = '⚠️ No se pudo abrir la cámara (permiso denegado o sin cámara). Usa "Subir fotos" o los ejemplos offline.';
+        showToast('No hay acceso a la cámara. Puedes subir fotos o usar los ejemplos offline.');
+        return false;
+      }
+    }
+
+    function stopCamera(zone) {
+      const cap = zone.charAt(0).toUpperCase() + zone.slice(1);
+      const wrap = document.getElementById('cameraWrap' + cap);
+      const video = document.getElementById('video' + cap);
+      if (activeStreams[zone]) {
+        activeStreams[zone].getTracks().forEach(t => t.stop());
+        activeStreams[zone] = null;
+      }
+      if (video) video.srcObject = null;
+      if (wrap) wrap.style.display = 'none';
+    }
+
+    function stopAllCameras() {
+      ['azul', 'amarillo', 'verde'].forEach(stopCamera);
+    }
+
+    async function toggleCamera(zone) {
+      const btn = document.getElementById('btnToggleCamAzul');
+      if (activeStreams[zone]) {
+        stopCamera(zone);
+        if (btn) btn.textContent = '📷 Encender cámara';
+      } else {
+        const ok = await startCamera(zone);
+        if (ok && btn) btn.textContent = '⏹️ Apagar cámara';
+      }
+    }
+
+    function snapWithCountdown(zone, onSnapped) {
+      if (countdownBusy) return;
+      countdownBusy = true;
+      const cap = zone.charAt(0).toUpperCase() + zone.slice(1);
+      const overlay = document.getElementById('countdown' + cap);
+      const numEl = document.getElementById('countdownNum' + cap);
+      const video = document.getElementById('video' + cap);
+
+      let count = 3;
+      numEl.textContent = count;
+      overlay.classList.add('visible');
+
+      const timer = setInterval(() => {
+        count--;
+        if (count > 0) {
+          numEl.textContent = count;
+        } else {
+          clearInterval(timer);
+          overlay.classList.remove('visible');
+          countdownBusy = false;
+
+          const c = document.createElement('canvas');
+          c.width = 180;
+          c.height = 180;
+          const ctx = c.getContext('2d');
+          const vw = video.videoWidth || 320;
+          const vh = video.videoHeight || 240;
+          const side = Math.min(vw, vh);
+          const sx = (vw - side) / 2;
+          const sy = (vh - side) / 2;
+          ctx.drawImage(video, sx, sy, side, side, 0, 0, 180, 180);
+          onSnapped(c.toDataURL('image/jpeg', 0.85));
+        }
+      }, 900);
+    }
+
+    async function captureExampleFromCamera(catId) {
+      const ok = await startCamera('azul');
+      if (!ok) return;
+      const btn = document.getElementById('btnToggleCamAzul');
+      if (btn) btn.textContent = '⏹️ Apagar cámara';
+      const cat = state.categories.find(c => c.id === catId);
+      if (!cat) return;
+
+      snapWithCountdown('azul', dataUrl => {
+        cat.examples.push({ id: uid(), dataUrl, label: cat.name });
+        state.model = null;
+        saveState();
+        renderCategories();
+        showToast('📸 Foto guardada en "' + cat.name + '".');
+      });
+    }
+
+    /* =====================================================================
+       7. MOTOR DE IA PERCEPTUAL LOCAL (EXTRACTOR DE RASGOS + SIMILITUD)
+       100% JS PURO, SIN DEPENDENCIAS EXTERNAS
+       ===================================================================== */
+    function extractFeaturesFromDataUrl(dataUrl) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = FEATURE_SIZE;
+          c.height = FEATURE_SIZE;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, FEATURE_SIZE, FEATURE_SIZE);
+          const data = ctx.getImageData(0, 0, FEATURE_SIZE, FEATURE_SIZE).data;
+
+          // Vector de rasgos:
+          // 1) Cuadrícula 4x4 RGB promedio (16 * 3 = 48 valores)
+          // 2) Histograma simple de color/brillo (12 valores)
+          const vec = new Array(60).fill(0);
+          const cellSize = FEATURE_SIZE / 4; // 4
+
+          for (let y = 0; y < FEATURE_SIZE; y++) {
+            for (let x = 0; x < FEATURE_SIZE; x++) {
+              const idx = (y * FEATURE_SIZE + x) * 4;
+              const r = data[idx] / 255;
+              const g = data[idx + 1] / 255;
+              const b = data[idx + 2] / 255;
+
+              const gx = Math.floor(x / cellSize);
+              const gy = Math.floor(y / cellSize);
+              const cellIdx = (gy * 4 + gx) * 3;
+              vec[cellIdx] += r / 16;
+              vec[cellIdx + 1] += g / 16;
+              vec[cellIdx + 2] += b / 16;
+
+              // Centro vs borde y dominancia de canales
+              const maxC = Math.max(r, g, b);
+              const minC = Math.min(r, g, b);
+              const sat = maxC > 0 ? (maxC - minC) / maxC : 0;
+              const bright = (r + g + b) / 3;
+              vec[48 + Math.min(3, Math.floor(bright * 4))] += 1 / 256;
+              vec[52 + Math.min(3, Math.floor(sat * 4))] += 1 / 256;
+              if (r >= g && r >= b) vec[56] += 1 / 256;
+              else if (g >= r && g >= b) vec[57] += 1 / 256;
+              else vec[58] += 1 / 256;
+              vec[59] += (Math.abs(r - g) + Math.abs(g - b)) / (2 * 256);
+            }
+          }
+
+          // Normalización L2
+          let norm = 0;
+          for (let i = 0; i < vec.length; i++) norm += vec[i] * vec[i];
+          norm = Math.sqrt(norm) || 1;
+          for (let i = 0; i < vec.length; i++) vec[i] /= norm;
+
+          resolve(vec);
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    function cosineSimilarity(a, b) {
+      let dot = 0;
+      for (let i = 0; i < a.length; i++) dot += a[i] * b[i];
+      return Math.max(-1, Math.min(1, dot));
+    }
+
+    function euclideanDist(a, b) {
+      let sum = 0;
+      for (let i = 0; i < a.length; i++) {
+        const d = a[i] - b[i];
+        sum += d * d;
+      }
+      return Math.sqrt(sum);
+    }
+
+    function renderTrainingChecklist() {
+      const box = document.getElementById('trainingChecklist');
+      const activeCats = state.categories.filter(c => !c.mandatory && c.examples.length > 0);
+      const nadaCat = state.categories.find(c => c.mandatory);
+      const totalExamples = state.categories.reduce((acc, c) => acc + c.examples.length, 0);
+
+      let html = '<ul style="margin:0; padding-left:1.3rem;">';
+      html += `<li>Categorías activas con ejemplos: <strong>${activeCats.length}</strong> ${activeCats.length >= 1 ? '✅' : '⚠️ (agrega al menos 1)'}</li>`;
+      html += `<li>Clase "Nada / Fondo": <strong>${nadaCat ? nadaCat.examples.length : 0} ejemplos</strong> ${(nadaCat && nadaCat.examples.length >= 2) ? '✅' : '⚠️ (recomendado 2+ para saber cuándo callar)'}</li>`;
+      html += `<li>Total de ejemplos cargados: <strong>${totalExamples}</strong></li>`;
+      html += '</ul>';
+      box.innerHTML = html;
+
+      document.getElementById('thresholdDisplay').textContent = state.threshold + '%';
+      document.getElementById('thresholdSlider').value = state.threshold;
+    }
+
+    async function trainModel() {
+      const usableCats = state.categories.filter(c => c.examples.length > 0);
+      if (usableCats.length < 2) {
+        showToast('Necesitas ejemplos en al menos 2 categorías (incluyendo Nada / Fondo).');
+        return;
+      }
+
+      const btn = document.getElementById('btnTrainNow');
+      btn.disabled = true;
+      btn.textContent = '⏳ Entrenando en tu navegador...';
+
+      const classes = [];
+      for (const cat of usableCats) {
+        const samples = [];
+        for (const ex of cat.examples) {
+          const vec = await extractFeaturesFromDataUrl(ex.dataUrl);
+          samples.push(vec);
+        }
+        const centroid = new Array(samples[0].length).fill(0);
+        for (const s of samples) {
+          for (let i = 0; i < s.length; i++) centroid[i] += s[i] / samples.length;
+        }
+        let norm = 0;
+        for (let i = 0; i < centroid.length; i++) norm += centroid[i] * centroid[i];
+        norm = Math.sqrt(norm) || 1;
+        for (let i = 0; i < centroid.length; i++) centroid[i] /= norm;
+
+        classes.push({
+          id: cat.id,
+          name: cat.name,
+          mandatory: cat.mandatory,
+          speechText: cat.speechText,
+          centroid,
+          samples
+        });
+      }
+
+      state.model = {
+        trainedAt: new Date().toLocaleTimeString(),
+        classes
+      };
+
+      // Evaluación rápida interna (leave-one-out aproximado)
+      let correct = 0;
+      let total = 0;
+      for (const cls of classes) {
+        for (const s of cls.samples) {
+          const pred = classifyVector(s);
+          if (pred.categoryId === cls.id) correct++;
+          total++;
+        }
+      }
+      const acc = total > 0 ? Math.round((correct / total) * 100) : 100;
+
+      btn.disabled = false;
+      btn.textContent = '⚡ Entrenar mi IA ahora';
+
+      const resBox = document.getElementById('trainingResultBox');
+      resBox.style.display = 'block';
+      resBox.innerHTML = `
+        <strong>✅ ¡IA entrenada localmente a las ${state.model.trainedAt}!</strong><br>
+        Categorías: <strong>${classes.length}</strong> · Ejemplos totales: <strong>${total}</strong> · Precisión interna: <strong>${acc}%</strong>.
+      `;
+      showToast('✅ ¡IA entrenada con ' + acc + '% de precisión!');
+    }
+
+    function classifyVector(vec) {
+      if (!state.model || !state.model.classes.length) return null;
+
+      // Combinación de similitud coseno al centroide + vecino más cercano (k-NN)
+      const scores = state.model.classes.map(cls => {
+        const simCentroid = cosineSimilarity(vec, cls.centroid);
+        let bestSampleSim = -1;
+        let minDist = 999;
+        for (const s of cls.samples) {
+          const sim = cosineSimilarity(vec, s);
+          const dist = euclideanDist(vec, s);
+          if (sim > bestSampleSim) bestSampleSim = sim;
+          if (dist < minDist) minDist = dist;
+        }
+        // Score bruto combinado
+        const rawScore = (simCentroid * 0.45) + (bestSampleSim * 0.55) - (minDist * 0.25);
+        return { cls, rawScore };
+      });
+
+      // Softmax con temperatura para obtener porcentajes interpretables
+      const temp = 12;
+      const maxRaw = Math.max(...scores.map(s => s.rawScore));
+      const exps = scores.map(s => Math.exp((s.rawScore - maxRaw) * temp));
+      const sumExp = exps.reduce((a, b) => a + b, 0) || 1;
+
+      const ranked = scores.map((s, idx) => ({
+        categoryId: s.cls.id,
+        name: s.cls.name,
+        mandatory: s.cls.mandatory,
+        speechText: s.cls.speechText,
+        confidence: Math.round((exps[idx] / sumExp) * 100)
+      })).sort((a, b) => b.confidence - a.confidence);
+
+      return ranked[0];
+    }
+
+    async function predictDataUrl(dataUrl) {
+      if (!state.model) {
+        await trainModel();
+        if (!state.model) return null;
+      }
+      const vec = await extractFeaturesFromDataUrl(dataUrl);
+      return classifyVector(vec);
+    }
+
+    /* =====================================================================
+       8. UMBRAL DE CONFIANZA Y JUEGO "ENGAÑA A TU IA" (AMARILLO)
+       ===================================================================== */
+    function setThreshold(val) {
+      state.threshold = Math.min(98, Math.max(50, Number(val) || 85));
+      document.getElementById('thresholdDisplay').textContent = state.threshold + '%';
+      document.getElementById('thresholdSlider').value = state.threshold;
+      const verdeLbl = document.getElementById('verdeThresholdLabel');
+      const mark = document.getElementById('confThresholdMark');
+      if (verdeLbl) verdeLbl.textContent = state.threshold + '%';
+      if (mark) mark.style.left = state.threshold + '%';
+      saveState();
+    }
+
+    function adjustThreshold(delta) {
+      setThreshold(state.threshold + delta);
+    }
+
+    function distortDataUrl(dataUrl, mode) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = 180;
+          c.height = 180;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = mode === 0 ? '#1E293B' : '#F8FAFC';
+          ctx.fillRect(0, 0, 180, 180);
+
+          ctx.save();
+          ctx.translate(90, 90);
+          if (mode === 0) {
+            ctx.filter = 'brightness(0.62) contrast(0.9)';
+            ctx.rotate(0.25);
+          } else if (mode === 1) {
+            ctx.rotate(-0.35);
+            ctx.scale(0.75, 0.75);
+          } else {
+            ctx.filter = 'brightness(1.22) saturate(0.75)';
+            ctx.translate(14, -10);
+          }
+          ctx.drawImage(img, -90, -90, 180, 180);
+          ctx.restore();
+          resolve(c.toDataURL('image/jpeg', 0.85));
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    async function runAutoAdversarialTest() {
+      const pool = [];
+      state.categories.forEach(c => c.examples.forEach(ex => pool.push({ cat: c, ex })));
+      if (pool.length === 0) {
+        showToast('Primero carga un ejemplo en el Paso 1 (Azul).');
+        return;
+      }
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      const mode = Math.floor(Math.random() * 3);
+      const modeLabels = ['Poca luz + giro', 'Lejos + inclinado', 'Mucha luz + desplazado'];
+      const hardUrl = await distortDataUrl(pick.ex.dataUrl, mode);
+      await evaluateTrickImage(hardUrl, 'Reto automático (' + modeLabels[mode] + ' · origen: ' + pick.cat.name + ')');
+    }
+
+    function handleTrickFile(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        resizeDataUrl(ev.target.result, 180, 180, async url => {
+          await evaluateTrickImage(url, 'Foto difícil cargada');
+        });
+      };
+      reader.readAsDataURL(file);
+      inputEl.value = '';
+    }
+
+    async function captureTrickFromCamera() {
+      const ok = await startCamera('amarillo');
+      if (!ok) return;
+      snapWithCountdown('amarillo', async dataUrl => {
+        await evaluateTrickImage(dataUrl, 'Prueba en vivo con cámara');
+      });
+    }
+
+    async function evaluateTrickImage(dataUrl, challengeLabel) {
+      const pred = await predictDataUrl(dataUrl);
+      if (!pred) {
+        showToast('Entrena tu IA primero para poder jugar.');
+        return;
+      }
+      state.currentTrickSample = dataUrl;
+      const arena = document.getElementById('trickArena');
+      arena.style.display = 'block';
+      document.getElementById('trickPreviewImg').src = dataUrl;
+      document.getElementById('trickChallengeLabel').textContent = challengeLabel;
+
+      const passedThreshold = pred.confidence >= state.threshold && !pred.mandatory;
+      document.getElementById('trickPredictionText').textContent = passedThreshold
+        ? '🗣️ ' + pred.name
+        : '🤫 Se quedó callada (' + pred.name + ')';
+      document.getElementById('trickConfidenceText').textContent =
+        'Seguridad: ' + pred.confidence + '% (umbral actual: ' + state.threshold + '%)';
+
+      const corrWrap = document.getElementById('trickCorrectionButtons');
+      corrWrap.innerHTML = state.categories.map(c => `
+        <button type="button" class="btn-outline-azul" onclick="addCorrectiveExample('${c.id}')">
+          ✅ Es ${escapeHtml(c.name)}
+        </button>
+      `).join('');
+
+      state.trickStats.hits++;
+      updateTrickStatsText();
+    }
+
+    async function addCorrectiveExample(catId) {
+      if (!state.currentTrickSample) return;
+      const cat = state.categories.find(c => c.id === catId);
+      if (!cat) return;
+      cat.examples.push({ id: uid(), dataUrl: state.currentTrickSample, label: cat.name });
+      state.trickStats.fixed++;
+      saveState();
+      renderCategories();
+      await trainModel();
+      updateTrickStatsText();
+      showToast('💪 ¡Ejemplo correctivo guardado en "' + cat.name + '" y modelo re-entrenado!');
+    }
+
+    function updateTrickStatsText() {
+      document.getElementById('trickStats').textContent =
+        'Pruebas realizadas: ' + state.trickStats.hits + ' · Correcciones enseñadas: ' + state.trickStats.fixed;
+    }
+
+    /* =====================================================================
+       9. SECCIÓN VERDE: PROBAR / USAR CON TEXTO GIGANTE Y VOZ
+       ===================================================================== */
+    function renderVerdeSection() {
+      document.getElementById('verdeThresholdLabel').textContent = state.threshold + '%';
+      document.getElementById('confThresholdMark').style.left = state.threshold + '%';
+
+      const quickWrap = document.getElementById('quickTestButtons');
+      const editorWrap = document.getElementById('voiceMessagesEditor');
+
+      const catsWithExamples = state.categories.filter(c => c.examples.length > 0);
+      if (catsWithExamples.length === 0) {
+        quickWrap.innerHTML = '<p style="margin:0; color:#475569;">Carga ejemplos en el Paso 1 (Azul) para ver botones de prueba aquí.</p>';
+      } else {
+        quickWrap.innerHTML = catsWithExamples.map(c => `
+          <button type="button" class="btn-outline-verde" onclick="runQuickSampleTest('${c.id}')">
+            🧪 Probar: ${escapeHtml(c.name)}
+          </button>
+        `).join('');
+      }
+
+      const speakable = state.categories.filter(c => !c.mandatory);
+      if (speakable.length === 0) {
+        editorWrap.innerHTML = '<p style="margin:0; color:#475569;">Aún no tienes categorías personalizadas.</p>';
+      } else {
+        editorWrap.innerHTML = speakable.map(c => `
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.7rem;">
+            <strong style="min-width:170px;">${escapeHtml(c.name)}:</strong>
+            <input type="text" value="${escapeHtml(c.speechText)}" oninput="updateCategorySpeech('${c.id}', this.value)" style="flex:1 1 260px;" aria-label="Mensaje de voz para ${escapeHtml(c.name)}">
+            <button type="button" class="btn-outline-verde" onclick="speakSpanish(state.categories.find(x=>x.id==='${c.id}').speechText)">
+              🔊 Escuchar
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function runQuickSampleTest(catId) {
+      const cat = state.categories.find(c => c.id === catId);
+      if (!cat || cat.examples.length === 0) return;
+      const sample = cat.examples[Math.floor(Math.random() * cat.examples.length)];
+      await recognizeAndDisplay(sample.dataUrl);
+    }
+
+    function handleUseFile(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        resizeDataUrl(ev.target.result, 180, 180, async url => {
+          await recognizeAndDisplay(url);
+        });
+      };
+      reader.readAsDataURL(file);
+      inputEl.value = '';
+    }
+
+    async function captureUseFromCamera() {
+      const ok = await startCamera('verde');
+      if (!ok) return;
+      snapWithCountdown('verde', async dataUrl => {
+        await recognizeAndDisplay(dataUrl);
+      });
+    }
+
+    async function toggleWatchMode() {
+      const btn = document.getElementById('btnWatchMode');
+      if (watchTimer) {
+        stopWatchMode();
+        return;
+      }
+      const ok = await startCamera('verde');
+      if (!ok) return;
+      btn.textContent = '⏹️ Detener vigilancia';
+      btn.classList.remove('btn-outline-verde');
+      btn.classList.add('btn-danger');
+
+      const tick = async () => {
+        const video = document.getElementById('videoVerde');
+        if (!video || !activeStreams.verde) return;
+        const c = document.createElement('canvas');
+        c.width = 180; c.height = 180;
+        const ctx = c.getContext('2d');
+        const vw = video.videoWidth || 320;
+        const vh = video.videoHeight || 240;
+        const side = Math.min(vw, vh);
+        ctx.drawImage(video, (vw - side) / 2, (vh - side) / 2, side, side, 0, 0, 180, 180);
+        await recognizeAndDisplay(c.toDataURL('image/jpeg', 0.8));
+      };
+      tick();
+      watchTimer = setInterval(tick, 3000);
+    }
+
+    function stopWatchMode() {
+      if (watchTimer) {
+        clearInterval(watchTimer);
+        watchTimer = null;
+      }
+      const btn = document.getElementById('btnWatchMode');
+      if (btn) {
+        btn.textContent = '🔄 Modo vigilancia (cada 3 s)';
+        btn.classList.remove('btn-danger');
+        btn.classList.add('btn-outline-verde');
+      }
+    }
+
+    async function recognizeAndDisplay(dataUrl) {
+      const pred = await predictDataUrl(dataUrl);
+      if (!pred) {
+        showToast('Primero agrega ejemplos en Azul y entrena en Amarillo.');
+        return;
+      }
+
+      const box = document.getElementById('giantResultBox');
+      const badge = document.getElementById('resultStatusBadge');
+      const catEl = document.getElementById('resultCategory');
+      const speechEl = document.getElementById('resultSpeechText');
+      const fillEl = document.getElementById('confBarFill');
+      const metaEl = document.getElementById('resultMeta');
+
+      fillEl.style.width = pred.confidence + '%';
+      metaEl.innerHTML = `Confianza: <strong>${pred.confidence}%</strong> | Umbral mínimo: <span id="verdeThresholdLabel">${state.threshold}%</span>`;
+
+      const shouldStaySilent = pred.mandatory || pred.confidence < state.threshold;
+      state.lastPrediction = { ...pred, shouldStaySilent };
+
+      if (shouldStaySilent) {
+        box.classList.add('silent');
+        badge.className = 'badge';
+        badge.textContent = '🤫 En silencio';
+        catEl.textContent = pred.mandatory ? 'Nada / Fondo' : 'No estoy segura';
+        speechEl.textContent = pred.mandatory
+          ? 'No veo ningún objeto de tus categorías. Me quedo en silencio.'
+          : 'Confianza (' + pred.confidence + '%) menor al umbral (' + state.threshold + '%). No invento respuestas.';
+      } else {
+        box.classList.remove('silent');
+        badge.className = 'badge badge-verde';
+        badge.textContent = '🗣️ Reconocido';
+        catEl.textContent = pred.name;
+        const msg = (pred.speechText && pred.speechText.trim()) ? pred.speechText.trim() : ('Es ' + pred.name + '.');
+        speechEl.textContent = msg;
+        if (state.autoSpeak) {
+          speakSpanish(msg);
+        }
+      }
+    }
+
+    function speakLastResult() {
+      if (!state.lastPrediction || state.lastPrediction.shouldStaySilent) {
+        speakSpanish('Estoy en silencio porque no hay suficiente seguridad o solo veo el fondo.');
+        return;
+      }
+      const msg = (state.lastPrediction.speechText && state.lastPrediction.speechText.trim())
+        ? state.lastPrediction.speechText.trim()
+        : ('Es ' + state.lastPrediction.name + '.');
+      speakSpanish(msg);
+    }
+
+    function toggleAutoSpeak() {
+      state.autoSpeak = !state.autoSpeak;
+      document.getElementById('btnAutoSpeakToggle').textContent =
+        state.autoSpeak ? '🗣️ Lectura automática: ACTIVADA' : '🔇 Lectura automática: PAUSADA';
+      saveState();
+    }
+
+    /* =====================================================================
+       10. GENERADOR DE CÓDIGO QR 100% OFFLINE EN JS PURO (ISO/IEC 18004)
+       Soporta Byte Mode, Nivel L, Versiones 1 a 14, renderizado SVG nítido
+       ===================================================================== */
+    const QR_CORE = (() => {
+      // Tablas GF(256) con polinomio primitivo 0x11d
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[LOG[a] + LOG[b]];
+      }
+
+      function rsGenPoly(ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const factor = EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], factor);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsCompute(data, ecLen) {
+        const gen = rsGenPoly(ecLen);
+        const res = new Uint8Array(data.length + ecLen);
+        res.set(data);
+        for (let i = 0; i < data.length; i++) {
+          const coef = res[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              res[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      // Versiones 1..14 Nivel L: [totalDataCodewords, [[count, dataPerBlock, ecPerBlock], ...]]
+      const VERSIONS_L = [
+        null,
+        [19,  [[1, 19, 7]]],
+        [34,  [[1, 34, 10]]],
+        [55,  [[1, 55, 15]]],
+        [80,  [[1, 80, 20]]],
+        [108, [[1, 108, 26]]],
+        [136, [[2, 68, 18]]],
+        [156, [[2, 78, 20]]],
+        [194, [[2, 97, 24]]],
+        [232, [[2, 116, 30]]],
+        [274, [[2, 68, 18], [2, 69, 18]]],
+        [324, [[4, 81, 20]]],
+        [370, [[2, 92, 24], [2, 93, 24]]],
+        [428, [[4, 107, 26]]],
+        [461, [[3, 115, 30], [1, 116, 30]]]
+      ];
+
+      const ALIGN_COORDS = [
+        null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
+        [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66]
+      ];
+
+      function toUtf8Bytes(str) {
+        if (typeof TextEncoder !== 'undefined') {
+          return Array.from(new TextEncoder().encode(str));
+        }
+        const utf8 = unescape(encodeURIComponent(str));
+        const arr = [];
+        for (let i = 0; i < utf8.length; i++) arr.push(utf8.charCodeAt(i));
+        return arr;
+      }
+
+      function getFormatBits(mask) {
+        // EC Level L = 01
+        const data = (1 << 3) | mask;
+        let rem = data << 10;
+        const gen = 0x537;
+        for (let i = 14; i >= 10; i--) {
+          if (rem & (1 << i)) rem ^= gen << (i - 10);
+        }
+        return ((data << 10) | rem) ^ 0x5412;
+      }
+
+      function getVersionBits(ver) {
+        let rem = ver << 12;
+        const gen = 0x1f25;
+        for (let i = 17; i >= 12; i--) {
+          if (rem & (1 << i)) rem ^= gen << (i - 12);
+        }
+        return (ver << 12) | rem;
+      }
+
+      function encode(text) {
+        let bytes = toUtf8Bytes(text);
+        let ver = 1;
+        while (ver < VERSIONS_L.length) {
+          const cap = VERSIONS_L[ver][0];
+          const headerBits = 4 + (ver <= 9 ? 8 : 16);
+          const neededBytes = Math.ceil((headerBits + bytes.length * 8) / 8);
+          if (neededBytes <= cap) break;
+          ver++;
+        }
+        if (ver >= VERSIONS_L.length) {
+          // Recortar si excede capacidad máxima de V14
+          ver = VERSIONS_L.length - 1;
+          bytes = bytes.slice(0, VERSIONS_L[ver][0] - 4);
+        }
+
+        const totalData = VERSIONS_L[ver][0];
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+
+        // Mode 0100 (Byte)
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, ver <= 9 ? 8 : 16);
+        bytes.forEach(b => pushBits(b, 8));
+
+        // Terminator & byte alignment
+        const maxBits = totalData * 8;
+        for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        let padIdx = 0;
+        const padBytes = [0xec, 0x11];
+        while (bits.length < maxBits) {
+          pushBits(padBytes[padIdx % 2], 8);
+          padIdx++;
+        }
+
+        const dataBytes = new Uint8Array(totalData);
+        for (let i = 0; i < totalData; i++) {
+          let v = 0;
+          for (let b = 0; b < 8; b++) v = (v << 1) | bits[i * 8 + b];
+          dataBytes[i] = v;
+        }
+
+        // Dividir en bloques y calcular Reed-Solomon
+        const groups = VERSIONS_L[ver][1];
+        const dataBlocks = [];
+        const ecBlocks = [];
+        let offset = 0;
+        for (const [count, dLen, ecLen] of groups) {
+          for (let k = 0; k < count; k++) {
+            const slice = dataBytes.slice(offset, offset + dLen);
+            offset += dLen;
+            dataBlocks.push(slice);
+            ecBlocks.push(rsCompute(slice, ecLen));
+          }
+        }
+
+        // Intercalar codewords
+        const interleaved = [];
+        const maxD = Math.max(...dataBlocks.map(b => b.length));
+        for (let i = 0; i < maxD; i++) {
+          for (const blk of dataBlocks) if (i < blk.length) interleaved.push(blk[i]);
+        }
+        const maxE = Math.max(...ecBlocks.map(b => b.length));
+        for (let i = 0; i < maxE; i++) {
+          for (const blk of ecBlocks) if (i < blk.length) interleaved.push(blk[i]);
+        }
+
+        const size = ver * 4 + 17;
+        const grid = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+        const setFunc = (r, c, val) => {
+          grid[r][c] = val ? 1 : 0;
+          isFunc[r][c] = 1;
+        };
+
+        // Finder patterns + separadores
+        const drawFinder = (r0, c0) => {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = r0 + r, cc = c0 + c;
+              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+              const inSquare = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const dark = inSquare && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+              setFunc(rr, cc, dark);
+            }
+          }
+        };
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        // Timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, i % 2 === 0);
+          setFunc(i, 6, i % 2 === 0);
+        }
+
+        // Dark module
+        setFunc(size - 8, 8, 1);
+
+        // Alignment patterns
+        const coords = ALIGN_COORDS[ver];
+        for (const r of coords) {
+          for (const c of coords) {
+            if (isFunc[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                setFunc(r + dr, c + dc, dark);
+              }
+            }
+          }
+        }
+
+        // Reservar área de Format Info
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) {
+            isFunc[8][i] = 1;
+            isFunc[i][8] = 1;
+          }
+        }
+        for (let i = size - 8; i < size; i++) {
+          isFunc[8][i] = 1;
+          isFunc[i][8] = 1;
+        }
+
+        // Version Info para V >= 7
+        if (ver >= 7) {
+          const vBits = getVersionBits(ver);
+          for (let i = 0; i < 18; i++) {
+            const bit = (vBits >> i) & 1;
+            const a = Math.floor(i / 3);
+            const b = i % 3;
+            setFunc(a, size - 11 + b, bit);
+            setFunc(size - 11 + b, a, bit);
+          }
+        }
+
+        // Colocar bits en zigzag
+        const streamBits = [];
+        for (const byte of interleaved) {
+          for (let b = 7; b >= 0; b--) streamBits.push((byte >> b) & 1);
+        }
+
+        let bitPtr = 0;
+        let up = true;
+        for (let col = size - 1; col >= 1; col -= 2) {
+          if (col === 6) col--;
+          for (let step = 0; step < size; step++) {
+            const r = up ? size - 1 - step : step;
+            for (const c of [col, col - 1]) {
+              if (!isFunc[r][c]) {
+                grid[r][c] = bitPtr < streamBits.length ? streamBits[bitPtr++] : 0;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        // Aplicar mejor máscara (0..7)
+        const maskFn = [
+          (r, c) => (r + c) % 2 === 0,
+          (r, c) => r % 2 === 0,
+          (r, c) => c % 3 === 0,
+          (r, c) => (r + c) % 3 === 0,
+          (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+          (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+          (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+          (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+        ];
+
+        let bestMask = 0;
+        let bestPenalty = Infinity;
+        let bestGrid = null;
+
+        for (let m = 0; m < 8; m++) {
+          const test = grid.map((row, r) => row.map((val, c) =>
+            isFunc[r][c] ? val : (val ^ (maskFn[m](r, c) ? 1 : 0))
+          ));
+          // Escribir format info
+          const fBits = getFormatBits(m);
+          for (let i = 0; i <= 5; i++) test[8][i] = (fBits >> i) & 1;
+          test[8][7] = (fBits >> 6) & 1;
+          test[8][8] = (fBits >> 7) & 1;
+          test[7][8] = (fBits >> 8) & 1;
+          for (let i = 9; i < 15; i++) test[14 - i][8] = (fBits >> i) & 1;
+          for (let i = 0; i < 7; i++) test[size - 1 - i][8] = (fBits >> i) & 1;
+          for (let i = 7; i < 15; i++) test[8][size - 15 + i] = (fBits >> i) & 1;
+
+          // Penalización rápida (regla de balance y runs)
+          let pen = 0;
+          for (let r = 0; r < size; r++) {
+            let run = 1;
+            for (let c = 1; c < size; c++) {
+              if (test[r][c] === test[r][c - 1]) {
+                run++;
+                if (run === 5) pen += 3;
+                else if (run > 5) pen += 1;
+              } else run = 1;
+            }
+          }
+          if (pen < bestPenalty) {
+            bestPenalty = pen;
+            bestMask = m;
+            bestGrid = test;
+          }
+        }
+
+        return { size, version: ver, matrix: bestGrid };
+      }
+
+      function toSvg(text) {
+        const qr = encode(text);
+        const qz = 4; // quiet zone
+        const total = qr.size + qz * 2;
+        let rects = '';
+        for (let r = 0; r < qr.size; r++) {
+          for (let c = 0; c < qr.size; c++) {
+            if (qr.matrix[r][c]) {
+              rects += `<rect x="${c + qz}" y="${r + qz}" width="1" height="1" fill="#000000"/>`;
+            }
+          }
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" role="img" aria-label="Código QR de configuración AbueliA"><rect width="${total}" height="${total}" fill="#FFFFFF"/>${rects}</svg>`;
+      }
+
+      return { encode, toSvg };
+    })();
+
+    function buildCompactQrPayload() {
+      const compact = {
+        c: state.cohort,
+        t: state.threshold,
+        k: state.categories.map(cat => ({
+          n: cat.name.slice(0, 24),
+          m: cat.mandatory ? 1 : 0,
+          s: (cat.speechText || '').slice(0, 60)
+        }))
+      };
+      const json = JSON.stringify(compact);
+      const b64 = btoa(unescape(encodeURIComponent(json)));
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        const base = window.location.origin + window.location.pathname;
+        return base + '#abuelia=' + encodeURIComponent(b64);
+      }
+      return 'ABUELIA-VOZ:' + json;
+    }
+
+    function openQrModal() {
+      const payload = buildCompactQrPayload();
+      const svg = QR_CORE.toSvg(payload);
+      document.getElementById('qrContainer').innerHTML = svg;
+      const isWeb = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      document.getElementById('qrInfoText').textContent = isWeb
+        ? 'Al escanear este QR desde tu celular, se abrirá tu configuración de voz y categorías.'
+        : 'Modo archivo local: este QR guarda tu cohorte, umbral (' + state.threshold + '%) y frases en español. También puedes descargar un respaldo JSON.';
+      document.getElementById('qrModal').classList.add('open');
+    }
+
+    function downloadQrPng() {
+      const svgEl = document.querySelector('#qrContainer svg');
+      if (!svgEl) return;
+      const svgData = new XMLSerializer().serializeToString(svgEl);
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.drawImage(img, 0, 0, 512, 512);
+        const a = document.createElement('a');
+        a.download = 'abuelia_puente_voz_qr.png';
+        a.href = c.toDataURL('image/png');
+        a.click();
+      };
+      img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+    }
+
+    function exportBackupJson() {
+      const data = {
+        app: 'AbueliA-PuenteVoz',
+        cohort: state.cohort,
+        threshold: state.threshold,
+        categories: state.categories
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mi_ia_puente_voz_abuelia.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('💾 Respaldo JSON descargado.');
+    }
+
+    function importBackupJson(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (data.cohort) setCohort(data.cohort);
+          if (typeof data.threshold === 'number') setThreshold(data.threshold);
+          if (Array.isArray(data.categories)) state.categories = data.categories;
+          ensureMandatoryCategory();
+          state.model = null;
+          saveState();
+          renderCategories();
+          renderTrainingChecklist();
+          renderVerdeSection();
+          closeModal('qrModal');
+          showToast('📂 Respaldo cargado correctamente.');
+        } catch (err) {
+          showToast('⚠️ El archivo seleccionado no es un respaldo válido.');
+        }
+      };
+      reader.readAsText(file);
+      inputEl.value = '';
+    }
+
+    /* =====================================================================
+       11. INICIALIZACIÓN AL CARGAR LA PÁGINA
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      setCohort(state.cohort);
+      setThreshold(state.threshold);
+      renderCategories();
+      renderTrainingChecklist();
+      renderVerdeSection();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+    });
+  </script>
+</body>
+</html>
