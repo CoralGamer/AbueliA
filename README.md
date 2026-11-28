@@ -49,6 +49,8 @@ El proyecto ofrece **tres rutas complementarias** según el nivel digital del gr
 ### Opción 1 — Sesión Express (85 minutos)
 - [PLAN_SESION.md](PLAN_SESION.md) — Guía minuto a minuto del facilitador para los 5 bloques (con notas para sesión individual 1 a 1 y taller grupal).
 - [PLAN_IMPLEMENTACION.md](PLAN_IMPLEMENTACION.md) — Plan maestro de implementación (listo para agentes): IA en dos capas, interfaz tipo Blockly adaptativa, Avatar interactivo, segmentación por edad y Google ADK.
+- [docs/AUTOCRITICA_Y_MEJORAS.md](docs/AUTOCRITICA_Y_MEJORAS.md) — Autocrítica pedagógica y técnica de los avances previos y documentación de las mejoras implementadas en `app/`.
+- [app/index.html](app/index.html) — Prototipo web accesible de alto contraste estilo Jarvis con Avatar que habla (ElevenLabs / Web Speech) y mueve la boca, assessment guiado por voz, bloques adaptativos y visión por computadora con cámara para objetos cotidianos.
 - [docs/TEST_ESCOLARIDAD_Y_SEGMENTACION.md](docs/TEST_ESCOLARIDAD_Y_SEGMENTACION.md) — Test empático para medir el grado de escolaridad, segmentación entre cohortes (60–80 vs. 80–100 años) y matriz de adaptación automática.
 - [docs/ARQUITECTURA_BLOCKLY_Y_AVATAR.md](docs/ARQUITECTURA_BLOCKLY_Y_AVATAR.md) — Especificación de los bloques visuales accesibles ("Bloques AbueliA"), modos de interacción y máquina de estados del Avatar.
 - [docs/AJUSTES_PEDAGOGICOS.md](docs/AJUSTES_PEDAGOGICOS.md) — Checklist de ergonomía, glosario sin tecnicismos y guía de seguridad práctica.
