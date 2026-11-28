@@ -1,6 +1,6 @@
 # Plan de Implementación — AbueliA Multiversal Colombia (Catálogo de Edades)
 
-> **Propuesta para Evaluación — Equipo DNS (Autor: Miguel Ángel Peralta Cano)**  
+> **Propuesta individual de Miguel Ángel Peralta Cano** (no es el plan del Equipo DNS de la raíz del repositorio)  
 > Mejora de la educación en Inteligencia Artificial en Colombia: centrada en las **personas mayores**, con arquitectura **multiversal** adaptable mediante un **Catálogo de Edades** e interacción práctica *offline-first* sin miedo.
 
 ---
