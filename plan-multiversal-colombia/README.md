@@ -4,7 +4,7 @@ Esta carpeta reúne la propuesta de implementación para **Colombia** dentro del
 
 ## Documentos para Evaluación
 
-1. **[PLAN_IMPLEMENTACION_COLOMBIA.md](./PLAN_IMPLEMENTACION_COLOMBIA.md)**  
+1. **[plan_de_implementacion_multiversal_colombia.md](../planes_de_implementacion/plan_de_implementacion_multiversal_colombia.md)**  
    Estrategia integral adaptada a las dificultades reales de la población colombiana (datos móviles prepago, conectividad intermitente, celulares Android de gama de entrada, accesibilidad visual/motriz, voz pausada en español y prevención de fraudes digitales locales), despliegue territorial y KPIs.
 2. **[COMPARATIVA_INTERNACIONAL.md](./COMPARATIVA_INTERNACIONAL.md)**  
    Análisis detallado de planes y programas de educación e inclusión en IA de **China** (*AI + Education* / *Silver Economy*), **Chile** (*Política Nacional de IA* / *UNESCO–CENIA* / *Conecta Mayor UC*), **México** (*ANIA* / *INAPAM* / *UNAM*) y **Estados Unidos** (*National AI Literacy Day* / *Senior Planet OATS de AARP*), contrastando cómo **AbueliA** resuelve sus brechas para Colombia.
