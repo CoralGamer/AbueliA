@@ -20,7 +20,7 @@ El proyecto ofrece **tres rutas complementarias** según el nivel digital del gr
 | :--- | :---: | :--- | :--- |
 | **Opción 1: Sesión Express** | 85 minutos | Principiantes totales o sesión 1 a 1 en familia | Voz, modelo visual (Teachable Machine) y primer asistente |
 | **Opción 2: Programa Intensivo LATAM** | 4 semanas (8 sesiones) | Adultos mayores que ya usan computadora e internet (micro-grupo virtual de 5–10 personas) | Construcción de modelos de **IA Generativa** (*ChatGPT Free*, *Claude Free*, *NotebookLM*) para **vida cotidiana, salud/bienestar y trámites** |
-| **Opción 3: Plan Multiversal Colombia (Catálogo de Edades + PWA)** | Autoguiado *Offline-First* + Comunitario | Centrado en **personas mayores (60+ y 75+)** e integrado con toda la familia (`8–12`, `13–24`, `25–59`) en Colombia | **5 Universos cotidianos**, simuladores interactivos sin miedo, escudo anti-estafas local y comparativa internacional (**China, Chile, México y EE.UU.**) |
+| **Opción 3: Plan Multiversal Colombia (Catálogo de Edades + PWA)** *(Miguel Peralta)* | Autoguiado *Offline-First* + Comunitario | Centrado en **personas mayores (60+ y 80+)** e integrado con toda la familia (`8–12`, `13–24`, `25–59`) en Colombia | **5 Universos cotidianos**, simuladores interactivos sin miedo, escudo anti-estafas local y comparativa internacional (**China, Chile, México y EE.UU.**) |
 
 ---
 
@@ -49,6 +49,8 @@ El proyecto ofrece **tres rutas complementarias** según el nivel digital del gr
 ### Opción 1 — Sesión Express (85 minutos)
 - [PLAN_SESION.md](PLAN_SESION.md) — Guía minuto a minuto del facilitador para los 5 bloques (con notas para sesión individual 1 a 1 y taller grupal).
 - [planes_de_implementacion/plan_de_implementacion_equipo_dns_blockly_adk.md](planes_de_implementacion/plan_de_implementacion_equipo_dns_blockly_adk.md) — Plan maestro de implementación (listo para agentes): IA en dos capas, interfaz tipo Blockly adaptativa, Avatar interactivo, segmentación por edad y Google ADK.
+- [docs/AUTOCRITICA_Y_MEJORAS.md](docs/AUTOCRITICA_Y_MEJORAS.md) — Autocrítica pedagógica y técnica de los avances previos y documentación de las mejoras implementadas en `app/`.
+- [app/index.html](app/index.html) — Prototipo web accesible de alto contraste estilo Jarvis con Avatar que habla (ElevenLabs / Web Speech) y mueve la boca, assessment guiado por voz, bloques adaptativos y visión por computadora con cámara para objetos cotidianos.
 - [docs/TEST_ESCOLARIDAD_Y_SEGMENTACION.md](docs/TEST_ESCOLARIDAD_Y_SEGMENTACION.md) — Test empático para medir el grado de escolaridad, segmentación entre cohortes (60–80 vs. 80–100 años) y matriz de adaptación automática.
 - [docs/ARQUITECTURA_BLOCKLY_Y_AVATAR.md](docs/ARQUITECTURA_BLOCKLY_Y_AVATAR.md) — Especificación de los bloques visuales accesibles ("Bloques AbueliA"), modos de interacción y máquina de estados del Avatar.
 - [docs/AJUSTES_PEDAGOGICOS.md](docs/AJUSTES_PEDAGOGICOS.md) — Checklist de ergonomía, glosario sin tecnicismos y guía de seguridad práctica.
@@ -64,7 +66,10 @@ El proyecto ofrece **tres rutas complementarias** según el nivel digital del gr
 - [programa-4-semanas/CASOS_DE_USO_LATAM.md](programa-4-semanas/CASOS_DE_USO_LATAM.md) — Textos de prueba anonimizados de trámites, bienestar y avisos comunitarios en Latinoamérica.
 - [programa-4-semanas/EVALUACION_Y_PILOTO.md](programa-4-semanas/EVALUACION_Y_PILOTO.md) — Rúbrica formativa para la Feria de Modelos Plata, Ficha del Modelo y encuestas.
 
-### Opción 3 — Plan Multiversal Colombia por Catálogo de Edades + PWA Interactiva
+### Opción 3 — Plan Multiversal Colombia por Catálogo de Edades + PWA Interactiva *(sección de Miguel Ángel Peralta Cano)*
+> Todo lo de esta opción vive **únicamente en la carpeta [plan-multiversal-colombia/](plan-multiversal-colombia/)** y no modifica los archivos de las Opciones 1 y 2 ni los planes del Equipo DNS y del Grupo 1A.
+
+- [plan-multiversal-colombia/PLAN_INTEGRACION_COLOMBIA.md](plan-multiversal-colombia/PLAN_INTEGRACION_COLOMBIA.md) — Une las demás secciones del repositorio con esta en una sola ruta, con fases, métricas y decisiones pendientes.
 - [planes_de_implementacion/plan_de_implementacion_multiversal_colombia.md](planes_de_implementacion/plan_de_implementacion_multiversal_colombia.md) — Plan nacional centrado en personas mayores, adaptable por catálogo de 5 edades, diseñado para barreras reales de Colombia (datos prepago, Android gama baja, accesibilidad visual/voz y prevención de estafas).
 - [plan-multiversal-colombia/COMPARATIVA_INTERNACIONAL.md](plan-multiversal-colombia/COMPARATIVA_INTERNACIONAL.md) — Análisis comparativo de planes de implementación e inclusión de IA en **China, Chile, México y EE.UU.** aplicado a Colombia.
 - [plan-multiversal-colombia/](plan-multiversal-colombia/) — Prototipo funcional **PWA Offline-First** en React + TypeScript con barra de accesibilidad, narrador de voz (`es-CO`), Modo Acompañante y 3 simuladores interactivos (*Escudo Anti-Estafas*, *Constructor Visual en 3 Toques* y *Caja de Arena Segura*).

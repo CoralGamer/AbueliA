@@ -1,6 +1,6 @@
 # Plan de Implementación — AbueliA Multiversal Colombia (Catálogo de Edades)
 
-> **Propuesta para Evaluación — Equipo DNS (Autor: Miguel Ángel Peralta Cano)**  
+> **Propuesta individual de Miguel Ángel Peralta Cano** (no es el plan del Equipo DNS de la raíz del repositorio)  
 > Mejora de la educación en Inteligencia Artificial en Colombia: centrada en las **personas mayores**, con arquitectura **multiversal** adaptable mediante un **Catálogo de Edades** e interacción práctica *offline-first* sin miedo.
 
 ---
@@ -15,8 +15,8 @@ En Colombia, enseñar Inteligencia Artificial falla cuando se copian cursos pens
 5. **Alta exposición a estafas digitales locales** (suplantación de hijos/nietos por WhatsApp pidiendo Nequi o Daviplata, falsos bonos de subsidios, clonación de voz e inversiones milagrosas).
 
 **AbueliA Multiversal Colombia** resuelve estas cinco barreras simultáneamente:
-- Mantiene en el centro a las **personas mayores (60–74 y 75+)** invirtiendo los roles (*el adulto mayor como experto de vida que entrena y corrige a su aprendiz digital*, bajo la **Regla de la Cafetería**).
-- Introduce un **Catálogo de Edades (`8–12`, `13–24`, `25–59`, `60–74`, `75+`)** que transforma en tiempo real tanto la **ergonomía visual y sonora** como los **ejemplos pedagógicos**, permitiendo que nietos, hijos y abuelos aprendan juntos en un mismo ecosistema.
+- Mantiene en el centro a las **personas mayores (60–79 y 80+)** invirtiendo los roles (*el adulto mayor como experto de vida que entrena y corrige a su aprendiz digital*, bajo la **Regla de la Cafetería**).
+- Introduce un **Catálogo de Edades (`8–12`, `13–24`, `25–59`, `60–79`, `80+`)** que transforma en tiempo real tanto la **ergonomía visual y sonora** como los **ejemplos pedagógicos**, permitiendo que nietos, hijos y abuelos aprendan juntos en un mismo ecosistema.
 - Organiza el aprendizaje en **5 Universos Cotidianos Colombianos** mediante simuladores táctiles que funcionan **100 % sin conexión (*Offline-First PWA*)**, sin exigir cuentas, correos ni tarjetas.
 
 ```mermaid
@@ -25,8 +25,8 @@ flowchart TD
     C --> E1["Exploradores (8-12): Curiosidad y Cuentos"]
     C --> E2["Jóvenes (13-24): Pensamiento Crítico y Tutoría"]
     C --> E3["Adultos (25-59): Tienda, Campo y Productividad"]
-    C --> E4["Sabios Digitales (60-74): Foco Principal - Autonomía"]
-    C --> E5["Mayor Asistido (75+): Alto Contraste + Voz Pausada"]
+    C --> E4["Sabios Digitales (60-79): Foco Principal - Autonomía"]
+    C --> E5["Mayor Asistido (80+): Alto Contraste + Voz Pausada"]
 
     E1 & E2 & E3 & E4 & E5 --> M["Motor Adaptativo (UI + Velocidad de Voz + Lenguaje)"]
 
@@ -45,10 +45,13 @@ El plan incorpora aprendizajes verificados de cuatro referentes internacionales 
 
 | País | Estrategia / Referente | Qué toma AbueliA | Cómo lo adapta y mejora para Colombia |
 | :--- | :--- | :--- | :--- |
-| **China** | Plan **"AI + Education"** + **Economía Plateada (*Silver Economy*)** | Educación continua en todas las edades (*lifelong learning*), micro-módulos cotidianos y reducción de la ansiedad tecnológica (*democracia tecnológica*). | No depende de centros urbanos de alta tecnología ni hardware nuevo: corre como PWA ligera en el celular Android que la persona ya tiene. |
-| **Chile** | **Política Nacional de IA**, alianza **UNESCO–CENIA**, **Conecta Mayor UC** y **SENAMA** | Enfoque de **gerontología educativa** y derechos: tratar al mayor como ciudadano digital activo y creador, nunca como receptor pasivo. | Diseña para datos móviles prepago y ruralidad dispersa, funcionando sin internet tras la primera carga. |
-| **México** | **Alianza Nacional de IA (ANIA 2024–2030)**, *AcademIA*, **INAPAM** y **UNAM** | Prioridad urgente en **ciberseguridad contra fraudes/extorsiones** y articulación comunitaria-familiar. | Empaqueta el taller presencial en simuladores interactivos autoguiados + un **Modo Acompañante** para hijos, nietos o líderes comunales. |
-| **EE.UU.** | **National AI Literacy Day**, **OATS / Senior Planet (AARP)** y *Older Adults AI Skills Jam* | Lenguaje llano (*plain language*), detección de voces clonadas y regla práctica **"Pausa, piensa y pregunta"**. | Elimina la dependencia de videollamadas por Zoom en banda ancha y adapta todos los casos al español y contexto colombiano. |
+| **China** | Opiniones del Consejo de Estado sobre **"IA+"** (ago. 2025) y guías de educación en IA del Ministerio de Educación (may. 2025) | Educación continua en todas las edades (*lifelong learning*), micro-módulos cotidianos y reducción de la ansiedad tecnológica (*democracia tecnológica*). | No depende de centros urbanos de alta tecnología ni hardware nuevo: corre como PWA ligera en el celular Android que la persona ya tiene. |
+| **Chile** | **Política Nacional de IA** (2021, actualizada en 2024) y el Programa de Empoderamiento Digital de **Conecta Mayor UC** | Enfoque de **gerontología educativa** y derechos: tratar al mayor como ciudadano digital activo y creador, nunca como receptor pasivo. | Diseña para datos móviles prepago y ruralidad dispersa, funcionando sin internet tras la primera carga. |
+| **México** | **ANIA** (alianza multiactor, no gubernamental) y su propuesta de Agenda Nacional de IA 2024–2030 | Prioridad urgente en **ciberseguridad contra fraudes/extorsiones** y articulación comunitaria-familiar. | Empaqueta el taller presencial en simuladores interactivos autoguiados + un **Modo Acompañante** para hijos, nietos o líderes comunales. |
+| **EE.UU.** | **Orden Ejecutiva 14277** (IA en educación juvenil, abr. 2025) y, desde el sector no gubernamental, **OATS / Senior Planet (AARP)** con la alianza de talleres de OpenAI Academy | Lenguaje llano (*plain language*), detección de voces clonadas y regla práctica **"Pausa, piensa y pregunta"**. | Elimina la dependencia de videollamadas por Zoom en banda ancha y adapta todos los casos al español y contexto colombiano. |
+
+> [!WARNING]
+> La columna "Qué toma AbueliA" y las frases sobre aprendizaje continuo, democracia tecnológica o marcos como "Pausa, piensa y pregunta" **no están respaldadas** en fuentes verificadas. Solo los nombres de políticas de la columna anterior pasaron una verificación parcial. Ver el estado de cada dato en [COMPARATIVA_INTERNACIONAL.md](./COMPARATIVA_INTERNACIONAL.md#0-estado-de-verificación-léelo-primero).
 
 ---
 
@@ -60,8 +63,8 @@ Seleccionar una edad no es un filtro cosmético: modifica variables CSS (`--font
 
 | Perfil | Rango | Botón Mínimo / Escala | Ritmo de Voz | Propósito en el Ecosistema Colombiano |
 | :--- | :---: | :---: | :---: | :--- |
-| **Sabios Digitales** *(Eje Central)* | `60–74 años` | `56 px` / `118 %` | `0.90x` | Ganar independencia en salud, trámites, WhatsApp seguro y entrenar asistentes con su oficio. |
-| **Mayor Asistido** | `75+ años` | `64 px` / `135 %` + Alto Contraste | `0.82x` | Máxima simplicidad visual (2–3 opciones máx.), lectura por voz y práctica tranquila junto a un cuidador o nieto. |
+| **Sabios Digitales** *(Eje Central)* | `60–79 años` | `56 px` / `118 %` | `0.90x` | Ganar independencia en salud, trámites, WhatsApp seguro y entrenar asistentes con su oficio. |
+| **Mayor Asistido** | `80+ años` | `64 px` / `135 %` + Alto Contraste | `0.82x` | Máxima simplicidad visual (2–3 opciones máx.), lectura por voz y práctica tranquila junto a un cuidador o nieto. |
 | **Adultos Activos** | `25–59 años` | `48 px` / `105 %` | `1.00x` | Aplicar IA en tiendas de barrio, cultivos, oficios independientes, presupuesto familiar y prevención de estafas. |
 | **Jóvenes y Estudiantes** | `13–24 años` | `48 px` / `100 %` | `1.05x` | Pensamiento crítico, estudio ético sin plagio, verificación de *deepfakes* y servicio social como tutores sénior. |
 | **Exploradores** | `8–12 años` | `52 px` / `108 %` | `1.00x` | Aprender jugando qué es real vs. inventado y co-crear cuentos con la memoria oral de sus abuelos. |
